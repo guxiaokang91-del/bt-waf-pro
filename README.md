@@ -1,0 +1,122 @@
+<div align="center">
+
+<img src="assets/hero-banner.svg" alt="无头与Web防火墙 Pro v3.2 架构与大屏预览" width="100%">
+
+<br>
+
+# 🛡️ 无头与Web防火墙 Pro (WAF Pro v3.2)
+
+**宝塔免费版直接可用 · 企业级大屏 Web 应用防火墙 & 无头浏览器 / 高匿代理爬虫专杀网关**
+
+[![Version](https://img.shields.io/badge/Release-v3.2.0-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases)
+[![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
+[![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
+[![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
+[![Free Trial](https://img.shields.io/badge/🎁%20免费试用-7天全功能专业版-ef4444?style=flat-square)](https://auth.srzxkj.com/)
+
+[**📦 下载安装包**](https://auth.srzxkj.com/#downloads) · [**📘 15章完整图文手册**](https://auth.srzxkj.com/docs/index.html) · [**🧩 25维自定义规则实战**](https://auth.srzxkj.com/docs/custom-rules.html) · [**🎁 免费领 7 天专业版**](https://auth.srzxkj.com/) · [**English README**](README_EN.md)
+
+</div>
+
+---
+
+## 💡 为什么要做这套防火墙？（直击站长三大痛点）
+
+1. **官方收费 WAF 每年动辄上千元**，而普通开源 Lua 脚本界面简陋、误封搜索引擎真蜘蛛、规则稍多就拖慢并发；
+2. 现在的采集器早已不是简单的 `curl/python`——它们使用 **Playwright / Puppeteer / Selenium 无头浏览器 + 伪造手机 UA + 海外/住宅代理池**，传统基于特征码的 WAF 形同虚设；
+3. 同行恶意爬接口（如 CMS 资源库 API、弹幕接口、模糊搜索页）在 **慢速低频遍历** 时根本不触发传统 CC 阈值，却能把源站 MySQL CPU 打到 100%。
+
+**无头与Web防火墙 Pro (v3.2)** 直接在 OpenResty `lua_shared_dict` 共享内存层构建了 **20 层微秒级检测流水线**，1:1 复刻清爽大气的**自适应大窗口 / 全屏可视化中控台**，单核即可轻松承载数万 QPS！
+
+---
+
+## ✨ 八大核心黑科技亮点
+
+| 防御维度 | 传统免费脚本 / 基础防火墙 | 🛡️ 无头与Web防火墙 Pro v3.2 |
+| :--- | :--- | :--- |
+| **操作界面体验** | 窄小弹窗或纯改 `.conf` 文本 | **自适应超宽大屏 + 一键全屏铺满**，交互式环形图、面积趋势图、黑底 HTTP 原始报文还原弹窗 |
+| **无头浏览器专杀** | 仅查 `HeadlessChrome` 字符串 | **WebGL 真实显卡渲染器 (`SwiftShader/llvmpipe` 虚拟显卡识别) + Canvas 2D + 触控屏/窗口尺寸硬件探针** |
+| **高匿代理穿透** | 挂上住宅代理即无法识别 | **TLS 握手版本与 `Sec-CH-UA` / `Sec-Fetch` / 压缩编码协议栈交叉比对**，当场揪出伪装现代浏览器的代理脚本 |
+| **禁机房/云代理 IP** | 无机房库，或一刀切误杀百度/谷歌收录 | 内置 **全球 28+ 云厂商与机场 ASN 二进制库 (`idc_ipv4.bin`)**，拦截机房代理的同时 **自动核验放行百度/Google/Bing 官方真蜘蛛 + FCrDNS 反向解析验真** |
+| **慢速采集器反制** | 低频慢爬完全不触发 CC | **独创「纯抓 HTML 网页 vs 0 静态资源加载」行为评分** + **页面自动注入人类不可见隐形蜜罐陷阱**，踩中即封 24 小时 |
+| **自定义规则引擎** | 仅支持简单 URL 正则，需手输域名 | **自动读取本机全部站点（支持全站/单选/多站勾选）** + **四大类 25 项细分字段** + **14 种算子** + **多条件 `AND` 组合与一键模板** |
+| **抗 CC 与内核丢包** | Nginx 层返 403 仍耗带宽 | 默认 `444` 零字节极速断连 + **QPS 超限自动开启紧急五秒盾熔断** + **Linux `ipset` 网卡内核态直接丢包（0 CPU 消耗）** |
+| **部署与在线升级** | 绑死单一环境，升级需手工覆盖 | 同时提供 **宝塔插件 / Linux 独立版 / Windows 免安装版**，控制台内置 **SHA-256 校验一键无损在线热升级 (OTA)** |
+
+---
+
+## 🚀 30 秒极速安装指南
+
+### 方式一：宝塔 Linux 面板 · SSH 一行命令安装（强烈推荐）
+无需依赖宝塔付费防火墙，宝塔免费版 / 企业版均可直接执行：
+
+```bash
+curl -fsSL https://auth.srzxkj.com/downloads/install_bt.sh | bash
+```
+
+> **或者使用宝塔面板离线上传导入**：
+> 1. 下载官方高速安装包 [`bt_anti_headless.zip`](https://auth.srzxkj.com/downloads/bt_anti_headless.zip) 或 [`bt_anti_headless.tar.gz`](https://auth.srzxkj.com/downloads/bt_anti_headless.tar.gz)；
+> 2. 打开宝塔面板 → **软件商店 → 第三方应用 → 导入插件** 上传压缩包；
+> 3. 点击安装后打开插件，自动开启大窗口控制台！
+
+---
+
+### 方式二：无宝塔 Linux 服务器 · 独立 WAF 网关一键部署
+适用于纯净 Ubuntu / Debian / CentOS / RockyLinux 服务器反向代理保护任意后端服务（Java / Go / Node / PHP / Docker）：
+
+```bash
+curl -fsSL https://auth.srzxkj.com/downloads/install_standalone_linux.sh | bash
+```
+
+---
+
+### 方式三：Windows Server / Win10 / Win11 · 免安装双击即用
+1. 前往 [**官方下载中心**](https://auth.srzxkj.com/#downloads) 下载 [`StandaloneWAF_Windows_Full_v3.0.zip`](https://auth.srzxkj.com/downloads/StandaloneWAF_Windows_Full_v3.0.zip)（内置完整 OpenResty-Win64 运行时，零环境依赖）；
+2. 解压到任意目录（如 `D:\StandaloneWAF`），右键以管理员身份运行 `start_waf.bat`；
+3. 浏览器访问 `http://127.0.0.1:9588` 即可进入可视化防火墙中控台（自动联动 Windows Defender 系统防火墙封禁恶意 IP）。
+
+---
+
+## 🧩 强大的可视化自定义规则引擎（自动选站 + 25 维特征 + 多条件 AND）
+
+打开控制台 **【自定义规则 → + 新增自定义规则】**，无需手写一行 Lua 代码：
+- **生效站点自动同步**：自动读取宝塔面板下全部站点域名，支持 `🌐 全部站点 (*)`、`📌 单选指定站点`、`☑️ 多选勾选多个站点`；
+- **四大类 25 项匹配字段**：
+  1. **URL 与参数**：`完整 URL`、`纯请求路径`、`URL 文件后缀名 (如 sql/zip/php)`、`Query 参数串`
+  2. **HTTP 请求头**：`User-Agent`、`Referer`、`Cookie`、`Host`、`Origin`、`Accept-Language`、`Accept`、`Content-Type`、`X-Forwarded-For`、**`自定义任意请求头 (如 X-Api-Key / Sec-Fetch-Dest)`**
+  3. **方法协议与请求体**：`HTTP 请求方法`、`POST 请求体内容 (自动URL解码)`、`Content-Length 字节长度`、`访问协议 (http/https)`、`HTTP 协议版本 (如 HTTP/1.0)`
+  4. **IP 归属与机房属性**：`客户端真实 IP / CIDR 网段`、`国内外大区 (中国/海外)`、`细分国家地区`、`国内省份`、`是否云服务器/IDC机房/代理IP (1=是, 0=否)`、`是否已过真机验证`
+- 仓库 [`examples/custom_rules_templates.json`](examples/custom_rules_templates.json) 内已附赠 **支付异步回调放行、苹果CMS防盗采、弹幕接口防空Referer、屏蔽AI训练爬虫** 等 8 套实战模板！
+
+---
+
+## 🎁 免费体验与商业授权说明
+
+- **开箱即用基础防护**：OWASP SQL注入/XSS/RCE/木马上传拦截、无头浏览器硬件指纹检测、CC 频率防刷、禁海外/禁国内/禁IDC机房、25 维自定义规则、黑白名单等核心能力安装即生效。
+- **7 天免费全功能专业版试用（免绑卡、零门槛）**：
+  - 安装完成后，点击控制台右上角 **【🎁 免费试用7天】** 按钮（或在激活框填入 `FREE-TRIAL-7D`），秒级自动签发 7 天企业专业版 RSA-2048 证书，完整解锁 **紧急五秒盾、QPS 自动熔断、TLS 协议栈反伪装、FCrDNS 假蜘蛛反查、音视频防盗链、慢速爬虫反制、后台前置门禁密码锁、多机主从集群同步、TG/企微/钉钉实时告警**！
+- **高性价比正版授权**：单机版低至 **¥9.9 / 月**（¥79 / 年），支持微信、支付宝扫码及 USDT-TRC20 全自动秒发卡与自助换绑 IP：
+  - 🌐 **官方授权商城与自助换绑中心**：[https://auth.srzxkj.com](https://auth.srzxkj.com)
+
+---
+
+## 📘 完整 15 章全功能在线图文手册
+
+每个功能模块均配有独立详解页面与排障指南，点击直达：
+
+| 章节 | 文档页面 | 章节 | 文档页面 |
+| :--- | :--- | :--- | :--- |
+| **01** | [产品总览与 20 层检测流水线](https://auth.srzxkj.com/docs/index.html) | **09** | [自适应 CC 限流与紧急五秒盾](https://auth.srzxkj.com/docs/cc-shield.html) |
+| **02** | [下载、三端安装与一键OTA在线升级](https://auth.srzxkj.com/docs/install.html) | **10** | [地区限制、禁IDC机房与真假蜘蛛](https://auth.srzxkj.com/docs/geo-idc-spider.html) |
+| **03** | [7天免费试用、商业授权与换绑](https://auth.srzxkj.com/docs/license.html) | **11** | [隐形蜜罐防采集、防盗链与脱敏](https://auth.srzxkj.com/docs/anti-scrape-hotlink.html) |
+| **04** | [概览大盘与攻击报表环形图](https://auth.srzxkj.com/docs/overview-report.html) | **12** | [黑白名单、封禁池与 ipset 内核丢包](https://auth.srzxkj.com/docs/lists-banpool.html) |
+| **05** | [网站防护矩阵与单站独立策略](https://auth.srzxkj.com/docs/site-protection.html) | **13** | [25维自定义规则语法与 8 大实战模板](https://auth.srzxkj.com/docs/custom-rules.html) |
+| **06** | [防护事件检索与 HTTP 报文取证](https://auth.srzxkj.com/docs/events-logs.html) | **14** | [多机主从集群同步、告警与 IP 库更新](https://auth.srzxkj.com/docs/cluster-alert-ipdb.html) |
+| **07** | [无头浏览器与硬件探针识别原理](https://auth.srzxkj.com/docs/anti-headless.html) | **15** | [后台路径前置密码锁与常见排障 FAQ](https://auth.srzxkj.com/docs/admin-lock-faq.html) |
+| **08** | [OWASP 漏洞防护引擎详解](https://auth.srzxkj.com/docs/owasp-waf.html) | — | [📦 前往官方安装包下载中心](https://auth.srzxkj.com/#downloads) |
+
+---
+
+<div align="center">
+  如果本项目帮您的服务器挡住了恶意采集与 CC 攻击，欢迎点亮右上角 <b>⭐ Star</b> 支持持续迭代！
+</div>

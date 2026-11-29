@@ -1,0 +1,13 @@
+Anti-Headless & WAF Pro Client Distribution License
+
+Copyright (c) 2026 SRZXKJ Security Team (https://auth.srzxkj.com). All rights reserved.
+
+1. Free Distribution & Usage:
+   You are permitted to download, install, and deploy the client packages (Baota Panel Plugin
+   and Standalone Linux/Windows Gateway) on unlimited personal or commercial servers for
+   foundational web security protection, custom rules, and 7-day Pro trial evaluation.
+
+2. Commercial Pro Capabilities & Cryptographic Integrity:
+   Enterprise Pro modules are governed by RSA-2048 signed certificates issued by
+   https://auth.srzxkj.com. Modifying signed core files or bypassing cryptographic license
+   verification is strictly prohibited.
