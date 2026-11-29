@@ -1,0 +1,10 @@
+[
+  {"name": "放行第三方支付异步回调接口", "sites": ["*"], "conditions": [{"field": "uri_path", "op": "regex", "value": "^/(?:notify|pay_callback|api/pay/|epay_notify)"}], "action": "allow"},
+  {"name": "禁止外部盗采苹果CMS/海洋CMS资源接口", "sites": ["*"], "conditions": [{"field": "uri", "op": "contains", "value": "/api.php/provide/vod"}], "action": "ban_ip"},
+  {"name": "拦截空Referer直接盗刷弹幕/解析接口", "sites": ["*"], "conditions": [{"field": "uri_path", "op": "contains", "value": "/danmu/"}, {"field": "referer", "op": "empty", "value": ""}], "action": "drop_444"},
+  {"name": "封禁探测数据库备份与敏感配置后缀", "sites": ["*"], "conditions": [{"field": "uri_ext", "op": "in_list", "value": "sql,zip,rar,bak,7z,tar,gz,env,git,log"}], "action": "ban_ip"},
+  {"name": "屏蔽海外AI大模型抓取训练爬虫", "sites": ["*"], "conditions": [{"field": "ua", "op": "regex", "value": "(?:GPTBot|ChatGPT-User|ClaudeBot|anthropic-ai|meta-externalagent|CCBot|Amazonbot)"}], "action": "drop_444"},
+  {"name": "秒断HTTP/1.0老旧协议脚本采集器", "sites": ["*"], "conditions": [{"field": "http_version", "op": "contains", "value": "HTTP/1.0"}], "action": "drop_444"},
+  {"name": "搜索接口强制要求真人滑块验证", "sites": ["*"], "conditions": [{"field": "uri", "op": "regex", "value": "(?:vod/search|s=vod-search|[?&]wd=)"}], "action": "verify_slide"},
+  {"name": "云服务器与机场代理IP访问强制滑块验证", "sites": ["*"], "conditions": [{"field": "is_idc", "op": "eq", "value": "1"}], "action": "verify_slide"}
+]
