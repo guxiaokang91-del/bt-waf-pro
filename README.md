@@ -117,6 +117,10 @@ curl -fsSL https://auth.srzxkj.com/downloads/install_standalone_linux.sh | bash
 
 ---
 
+## 🔍 适用场景与中文检索关键词 (Search Keywords)
+
+> **核心关键词**：`宝塔防火墙` · `宝塔免费防火墙` · `宝塔WAF插件` · `网站防火墙` · `Nginx防火墙` · `OpenResty WAF` · `防采集` · `防爬虫` · `反爬虫网关` · `无头浏览器识别` · `Puppeteer/Playwright拦截` · `代理IP识别` · `禁止IDC机房IP` · `防CC攻击` · `紧急五秒盾` · `滑块人机验证` · `真假蜘蛛识别` · `音视频防盗链` · `苹果CMS防采集` · `海洋CMS防采集` · `弹幕解析接口防盗刷` · `WordPress防爆破` · `Windows服务器WAF` · `多机集群防火墙`
+
 <div align="center">
   如果本项目帮您的服务器挡住了恶意采集与 CC 攻击，欢迎点亮右上角 <b>⭐ Star</b> 支持持续迭代！
 </div>
