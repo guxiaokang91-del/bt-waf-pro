@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1120" height="460" rx="18" fill="url(#bgGrad)"/>
+  <rect x="18" y="18" width="1084" height="424" rx="14" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+  <rect x="48" y="46" width="246" height="28" rx="14" fill="rgba(16,185,129,0.18)" stroke="rgba(16,185,129,0.45)"/>
+  <text x="171" y="65" text-anchor="middle" fill="#6ee7b7" font-family="system-ui,-apple-system,'Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700">OpenResty 微秒级共享内存引擎 · v3.2</text>
+  <text x="48" y="116" fill="#ffffff" font-family="system-ui,-apple-system,'Microsoft YaHei',sans-serif" font-size="33" font-weight="800">无头与Web防火墙 Pro</text>
+  <text x="48" y="150" fill="#94a3b8" font-family="system-ui,-apple-system,'Microsoft YaHei',sans-serif" font-size="15.5">专治高匿住宅代理、Playwright/Puppeteer 无头采集、CC 洪峰与 OWASP 渗透</text>
+  <g font-family="system-ui,-apple-system,'Microsoft YaHei',sans-serif" font-size="13" font-weight="600">
+    <rect x="48" y="178" width="235" height="44" rx="9" fill="rgba(30,41,59,0.85)" stroke="#334155"/>
+    <text x="64" y="205" fill="#38bdf8">🖥️ WebGL 虚拟显卡 + 协议栈反伪装</text>
+    <rect x="297" y="178" width="235" height="44" rx="9" fill="rgba(30,41,59,0.85)" stroke="#334155"/>
+    <text x="313" y="205" fill="#34d399">☁️ 全球云/IDC机房代理库 (放行真蜘蛛)</text>
+    <rect x="48" y="234" width="235" height="44" rx="9" fill="rgba(30,41,59,0.85)" stroke="#334155"/>
+    <text x="64" y="261" fill="#fbbf24">⚡ 自适应 CC 限流 + QPS 熔断五秒盾</text>
+    <rect x="297" y="234" width="235" height="44" rx="9" fill="rgba(30,41,59,0.85)" stroke="#334155"/>
+    <text x="313" y="261" fill="#c084fc">🧩 自动拉取站点 + 25维多条件规则</text>
+    <rect x="48" y="290" width="235" height="44" rx="9" fill="rgba(30,41,59,0.85)" stroke="#334155"/>
+    <text x="64" y="317" fill="#f87171">🍯 隐形蜜罐诱捕 + Linux ipset 内核丢包</text>
+    <rect x="297" y="290" width="235" height="44" rx="9" fill="rgba(30,41,59,0.85)" stroke="#334155"/>
+    <text x="313" y="317" fill="#67e8f9">🌐 一键无损OTA升级 + 集群实时告警</text>
+  </g>
+  <rect x="48" y="358" width="484" height="50" rx="10" fill="rgba(15,23,42,0.9)" stroke="rgba(16,185,129,0.4)"/>
+  <text x="64" y="388" fill="#a7f3d0" font-family="Consolas,monospace" font-size="13">curl -fsSL https://auth.srzxkj.com/downloads/install_bt.sh | bash</text>
+  <rect x="568" y="44" width="506" height="372" rx="12" fill="#f5f7fa" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="568" y="44" width="506" height="44" rx="12" fill="#ffffff"/>
+  <rect x="568" y="76" width="506" height="12" fill="#ffffff"/>
+  <line x1="568" y1="88" x2="1074" y2="88" stroke="#e5e9f2"/>
+  <circle cx="590" cy="66" r="9" fill="#20a53a"/>
+  <g font-family="system-ui,-apple-system,'Microsoft YaHei',sans-serif" font-size="11.5" fill="#555">
+    <text x="606" y="70" font-weight="700" fill="#20a53a">概览</text>
+    <line x1="604" y1="87" x2="632" y2="87" stroke="#20a53a" stroke-width="2.5"/>
+    <text x="646" y="70">网站防护</text>
+    <text x="706" y="70">防护事件</text>
+    <text x="766" y="70">攻击报表</text>
+    <text x="826" y="70">自定义规则</text>
+    <text x="896" y="70">全局设置</text>
+  </g>
+  <rect x="962" y="55" width="98" height="22" rx="11" fill="#2c241b"/>
+  <text x="1011" y="70" text-anchor="middle" fill="#f7d59c" font-family="system-ui,-apple-system,'Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700">👑 旗舰版已激活</text>
+  <g font-family="system-ui,-apple-system,'Microsoft YaHei',sans-serif">
+    <rect x="584" y="102" width="112" height="62" rx="7" fill="#ffffff" stroke="#ebeef5"/>
+    <text x="596" y="122" fill="#888" font-size="10.5">总拦截攻击</text>
+    <text x="596" y="149" fill="#e53935" font-size="20" font-weight="800">128,490</text>
+    <rect x="704" y="102" width="112" height="62" rx="7" fill="#ffffff" stroke="#ebeef5"/>
+    <text x="716" y="122" fill="#888" font-size="10.5">无头/协议秒断</text>
+    <text x="716" y="149" fill="#2563eb" font-size="20" font-weight="800">54,210</text>
+    <rect x="824" y="102" width="112" height="62" rx="7" fill="#ffffff" stroke="#ebeef5"/>
+    <text x="836" y="122" fill="#888" font-size="10.5">IDC机房/海外拦截</text>
+    <text x="836" y="149" fill="#20a53a" font-size="20" font-weight="800">49,832</text>
+    <rect x="944" y="102" width="114" height="62" rx="7" fill="#ffffff" stroke="#ebeef5"/>
+    <text x="956" y="122" fill="#888" font-size="10.5">真机验证放行</text>
+    <text x="956" y="149" fill="#059669" font-size="20" font-weight="800">316,024</text>
+  </g>
+  <rect x="584" y="176" width="318" height="142" rx="7" fill="#ffffff" stroke="#ebeef5"/>
+  <text x="598" y="197" fill="#222" font-family="system-ui,-apple-system,'Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700">60 分钟实时请求与攻击拦截面积曲线</text>
+  <polygon points="598,300 630,272 665,280 700,235 735,255 770,218 805,248 845,225 886,258 886,300" fill="rgba(32,165,58,0.16)"/>
+  <polyline points="598,292 630,272 665,280 700,235 735,255 770,218 805,248 845,225 886,258" fill="none" stroke="#20a53a" stroke-width="2.2"/>
+  <polygon points="598,300 630,290 665,293 700,262 735,284 770,252 805,282 845,268 886,286 886,300" fill="rgba(239,68,68,0.2)"/>
+  <polyline points="598,296 630,290 665,293 700,262 735,284 770,252 805,282 845,268 886,286" fill="none" stroke="#ef4444" stroke-width="2"/>
+  <rect x="912" y="176" width="146" height="142" rx="7" fill="#ffffff" stroke="#ebeef5"/>
+  <text x="925" y="197" fill="#222" font-family="system-ui,-apple-system,'Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700">防护类型环形图</text>
+  <circle cx="985" cy="256" r="38" fill="none" stroke="#3b82f6" stroke-width="15" stroke-dasharray="100 240"/>
+  <circle cx="985" cy="256" r="38" fill="none" stroke="#20a53a" stroke-width="15" stroke-dasharray="78 240" stroke-dashoffset="-100"/>
+  <circle cx="985" cy="256" r="38" fill="none" stroke="#f59e0b" stroke-width="15" stroke-dasharray="62 240" stroke-dashoffset="-178"/>
+  <text x="985" y="260" text-anchor="middle" fill="#222" font-family="system-ui,sans-serif" font-size="11" font-weight="800">20层防护</text>
+  <rect x="584" y="330" width="474" height="72" rx="7" fill="#181c24"/>
+  <text x="598" y="350" fill="#6ee7b7" font-family="Consolas,monospace" font-size="11">GET /api.php/provide/vod/?ac=list HTTP/1.1  [已拦截: 444 零带宽秒断]</text>
+  <text x="598" y="368" fill="#cbd5e1" font-family="Consolas,monospace" font-size="10.5">User-Agent: Mozilla/5.0 HeadlessChrome/126.0 · GPU: SwiftShader (虚拟显卡)</text>
+  <text x="598" y="386" fill="#fca5a5" font-family="Consolas,monospace" font-size="10.5">X-WAF-Filter: 无头硬件探针未通过 + 命中海外云服务器 ASN 机房池</text>
+</svg>
