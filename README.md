@@ -4,19 +4,41 @@
 
 <br>
 
-# 🛡️ 无头与Web防火墙 Pro (WAF Pro v3.2)
+# 🛡️ 无头与Web防火墙 Pro (WAF Pro v3.2.7)
 
-**宝塔免费版直接可用 · 企业级大屏 Web 应用防火墙 & 无头浏览器 / 高匿代理爬虫专杀网关**
+**宝塔免费版直接可用 · 企业级大屏 Web 应用防火墙 & 无头浏览器 / 高匿代理 / AI 爬虫专杀网关**
 
-[![Version](https://img.shields.io/badge/Release-v3.2.0-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases)
+[![Version](https://img.shields.io/badge/Release-v3.2.7-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
 [![Free Trial](https://img.shields.io/badge/🎁%20免费试用-7天全功能专业版-ef4444?style=flat-square)](https://auth.srzxkj.com/)
 
-[**📦 下载安装包**](https://auth.srzxkj.com/#downloads) · [**📘 15章完整图文手册**](https://auth.srzxkj.com/docs/index.html) · [**🧩 25维自定义规则实战**](https://auth.srzxkj.com/docs/custom-rules.html) · [**🎁 免费领 7 天专业版**](https://auth.srzxkj.com/) · [**English README**](README_EN.md)
+[**📦 下载安装包**](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest) · [**📖 1页纸客户快速上手与排错手册**](CUSTOMER_GUIDE.md) · [**📘 15章完整图文手册**](https://auth.srzxkj.com/docs/index.html) · [**🎁 免费领 7 天专业版**](https://auth.srzxkj.com/) · [**English README**](README_EN.md)
 
 </div>
+
+---
+
+## 🔥 v3.2.7 正式商业版 · 六大实战核心卖点
+
+> 经多台高并发生产服务器与 70+ 真实站点长期实战打磨，开箱即用、不伤收录、不误杀业务。
+
+1. **🚨 高负载 / 真人代理攻击一键应急助手（自动快照 + 一键还原）**
+   - 打开面板自动监测服务器 1 分钟负载、热点站点 QPS 与近 2 分钟高危/代理拦截暴涨，触发阈值自动弹窗告警并标出受攻击域名与高频 `/24` 代理段。
+   - 支持自由勾选 **「内核级 `ipset` 0-CPU 网卡丢包」「单站/全站强滑块验证」「444 静默断连 + 低耗收紧 CC」「临时封禁高频 `/24` 代理段」**，点击即可生效；开启前自动保存原始配置快照，攻击结束后 **一键取消还原原配置**。
+2. **📈 SEO 0-503 直通 & 全平台站长验证器/验证文件自动放行**
+   - 百度 / Google / Bing / 360 / 搜狗 / 神马等官方真蜘蛛支持 FCrDNS 双向验真，正常搜索引擎来路 **0-503 直通不伤收录与权重**。
+   - 原生补齐 **Google（含 `Google-Site-Verification`、`Google-adstxt` 与新加坡/亚洲网段 `64.233.160.0/19`、`74.125.0.0/16`、`192.178.0.0/15`）、百度、搜狗、搜狐、360、神马、Bing、Yandex** 站长验证器 UA，并对根目录验证文件（`google*.html`、`baidu_verify_*.html`、`sogousiteverification.txt`、`BingSiteAuth.xml`、`MP_verify_*.txt`、`ads.txt` 等）自动免拦截放行。
+3. **🤖 30+ AI 大模型爬虫专项拦截库**
+   - 内置并持续更新 `ClaudeBot`、`GPTBot`、`OAI-SearchBot`、`DeepSeekBot`、`PerplexityBot`、`Meta-ExternalAgent`、`Google-Extended` 等 30+ AI 采集器与冷门 SEO 爬虫规则，立省 60%+ 带宽与源站算力。
+4. **🎬 跨站 `iframe` 播放器与静态子资源零误杀**
+   - 原生支持 HTTPS `SameSite=None; Secure; Partitioned` Cookie 与刷新死循环熔断；浏览器 HTTP/2 跨站 `iframe` 与 `.js/.css`/字体/图片子资源自动豁免 `IDC_DROP`，完美兼容影视弹幕播放器与跨站统计脚本。
+5. **🛡️ 未挂载站点自动检测弹窗 + 自定义 Lua 滤镜无冲突兼容**
+   - 自动识别新建漏挂或被手动 `#` 注释禁用的站点，面板顶部横幅 + 弹窗直接列出原因并支持 **一键挂载**。
+   - 自动识别已有 `header_filter_by_lua` / `body_filter_by_lua`（如繁简转换）的站点，智能降级挂载 `guard_rewrite_only.inc` 零冲突，且卸载时自动零残留清理。
+6. **⚡ 内核级 `ipset` 丢包 + 全球黑 IP 威胁情报 + 干净卸载**
+   - 联动 FireHOL / EmergingThreats / CINSscore 全球威胁情报库与 28+ 云机房库，恶意 IP 下发 Linux 内核态直接丢包（0 CPU 消耗）；提供独立版与宝塔版全套干净安装/卸载回滚脚本与 [CUSTOMER_GUIDE.md](CUSTOMER_GUIDE.md) 排错手册。
 
 ---
 
@@ -37,7 +59,7 @@
 | **操作界面体验** | 窄小弹窗或纯改 `.conf` 文本 | **自适应超宽大屏 + 一键全屏铺满**，交互式环形图、面积趋势图、黑底 HTTP 原始报文还原弹窗 |
 | **无头浏览器专杀** | 仅查 `HeadlessChrome` 字符串 | **WebGL 真实显卡渲染器 (`SwiftShader/llvmpipe` 虚拟显卡识别) + Canvas 2D + 触控屏/窗口尺寸硬件探针** |
 | **高匿代理穿透** | 挂上住宅代理即无法识别 | **TLS 握手版本与 `Sec-CH-UA` / `Sec-Fetch` / 压缩编码协议栈交叉比对**，当场揪出伪装现代浏览器的代理脚本 |
-| **禁机房/云代理 IP** | 无机房库，或一刀切误杀百度/谷歌收录 | 内置 **全球 28+ 云厂商与机场 ASN 二进制库 (`idc_ipv4.bin`)**，拦截机房代理的同时 **自动核验放行百度/Google/Bing 官方真蜘蛛 + FCrDNS 反向解析验真** |
+| **禁机房/云代理 IP** | 无机房库，或一刀切误杀百度/谷歌收录 | 内置 **全球 28+ 云厂商与机场 ASN 二进制库 (`idc_ipv4.bin`)** + **单站点独立 12 类蜘蛛抓取开关**（可按站独立开放/关闭百度、搜狗、神马、360、头条、Google、Bing、AI大模型爬虫） |
 | **慢速采集器反制** | 低频慢爬完全不触发 CC | **独创「纯抓 HTML 网页 vs 0 静态资源加载」行为评分** + **页面自动注入人类不可见隐形蜜罐陷阱**，踩中即封 24 小时 |
 | **自定义规则引擎** | 仅支持简单 URL 正则，需手输域名 | **自动读取本机全部站点（支持全站/单选/多站勾选）** + **四大类 25 项细分字段** + **14 种算子** + **多条件 `AND` 组合与一键模板** |
 | **抗 CC 与内核丢包** | Nginx 层返 403 仍耗带宽 | 默认 `444` 零字节极速断连 + **QPS 超限自动开启紧急五秒盾熔断** + **Linux `ipset` 网卡内核态直接丢包（0 CPU 消耗）** |
@@ -55,7 +77,7 @@ curl -fsSL https://auth.srzxkj.com/downloads/install_bt.sh | bash
 ```
 
 > **或者使用宝塔面板离线上传导入**：
-> 1. 下载官方高速安装包 [`bt_anti_headless.zip`](https://auth.srzxkj.com/downloads/bt_anti_headless.zip) 或 [`bt_anti_headless.tar.gz`](https://auth.srzxkj.com/downloads/bt_anti_headless.tar.gz)；
+> 1. 下载本仓库 [`releases/bt_anti_headless.zip`](releases/bt_anti_headless.zip)（或官网高速源 [`bt_anti_headless.tar.gz`](https://auth.srzxkj.com/downloads/bt_anti_headless.tar.gz)）；
 > 2. 打开宝塔面板 → **软件商店 → 第三方应用 → 导入插件** 上传压缩包；
 > 3. 点击安装后打开插件，自动开启大窗口控制台！
 
@@ -71,7 +93,7 @@ curl -fsSL https://auth.srzxkj.com/downloads/install_standalone_linux.sh | bash
 ---
 
 ### 方式三：Windows Server / Win10 / Win11 · 免安装双击即用
-1. 前往 [**官方下载中心**](https://auth.srzxkj.com/#downloads) 下载 [`StandaloneWAF_Windows_Full_v3.0.zip`](https://auth.srzxkj.com/downloads/StandaloneWAF_Windows_Full_v3.0.zip)（内置完整 OpenResty-Win64 运行时，零环境依赖）；
+1. 前往 [**官方下载中心**](https://auth.srzxkj.com/#downloads) 下载 `StandaloneWAF_Windows_Full_v3.0.zip`（内置完整 OpenResty-Win64 运行时，零环境依赖）；
 2. 解压到任意目录（如 `D:\StandaloneWAF`），右键以管理员身份运行 `start_waf.bat`；
 3. 浏览器访问 `http://127.0.0.1:9588` 即可进入可视化防火墙中控台（自动联动 Windows Defender 系统防火墙封禁恶意 IP）。
 
@@ -107,7 +129,7 @@ curl -fsSL https://auth.srzxkj.com/downloads/install_standalone_linux.sh | bash
 | 章节 | 文档页面 | 章节 | 文档页面 |
 | :--- | :--- | :--- | :--- |
 | **01** | [产品总览与 20 层检测流水线](https://auth.srzxkj.com/docs/index.html) | **09** | [自适应 CC 限流与紧急五秒盾](https://auth.srzxkj.com/docs/cc-shield.html) |
-| **02** | [下载、三端安装与一键OTA在线升级](https://auth.srzxkj.com/docs/install.html) | **10** | [地区限制、禁IDC机房与真假蜘蛛](https://auth.srzxkj.com/docs/geo-idc-spider.html) |
+| **02** | [下载与三端安装部署指南](https://auth.srzxkj.com/docs/install.html) | **10** | [地区限制、禁IDC机房与真假蜘蛛](https://auth.srzxkj.com/docs/geo-idc-spider.html) |
 | **03** | [7天免费试用、商业授权与换绑](https://auth.srzxkj.com/docs/license.html) | **11** | [隐形蜜罐防采集、防盗链与脱敏](https://auth.srzxkj.com/docs/anti-scrape-hotlink.html) |
 | **04** | [概览大盘与攻击报表环形图](https://auth.srzxkj.com/docs/overview-report.html) | **12** | [黑白名单、封禁池与 ipset 内核丢包](https://auth.srzxkj.com/docs/lists-banpool.html) |
 | **05** | [网站防护矩阵与单站独立策略](https://auth.srzxkj.com/docs/site-protection.html) | **13** | [25维自定义规则语法与 8 大实战模板](https://auth.srzxkj.com/docs/custom-rules.html) |
@@ -116,10 +138,6 @@ curl -fsSL https://auth.srzxkj.com/downloads/install_standalone_linux.sh | bash
 | **08** | [OWASP 漏洞防护引擎详解](https://auth.srzxkj.com/docs/owasp-waf.html) | — | [📦 前往官方安装包下载中心](https://auth.srzxkj.com/#downloads) |
 
 ---
-
-## 🔍 适用场景与中文检索关键词 (Search Keywords)
-
-> **核心关键词**：`宝塔防火墙` · `宝塔免费防火墙` · `宝塔WAF插件` · `网站防火墙` · `Nginx防火墙` · `OpenResty WAF` · `防采集` · `防爬虫` · `反爬虫网关` · `无头浏览器识别` · `Puppeteer/Playwright拦截` · `代理IP识别` · `禁止IDC机房IP` · `防CC攻击` · `紧急五秒盾` · `滑块人机验证` · `真假蜘蛛识别` · `音视频防盗链` · `苹果CMS防采集` · `海洋CMS防采集` · `弹幕解析接口防盗刷` · `WordPress防爆破` · `Windows服务器WAF` · `多机集群防火墙`
 
 <div align="center">
   如果本项目帮您的服务器挡住了恶意采集与 CC 攻击，欢迎点亮右上角 <b>⭐ Star</b> 支持持续迭代！
