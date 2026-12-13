@@ -140,7 +140,7 @@ curl -fsSL https://auth.srzxkj.com/downloads/install_standalone_linux.sh | bash
 | 章节 | 文档页面 | 章节 | 文档页面 |
 | :--- | :--- | :--- | :--- |
 | **01** | [产品总览与 20 层检测流水线](https://auth.srzxkj.com/docs/index.html) | **09** | [自适应 CC 限流与紧急五秒盾](https://auth.srzxkj.com/docs/cc-shield.html) |
-| **02** | [下载与三端安装部署指南](https://auth.srzxkj.com/docs/install.html) | **10** | [地区限制、禁IDC机房与真假蜘蛛](https://auth.srzxkj.com/docs/geo-idc-spider.html) |
+| **02** | [下载与三端安装部署指南](https://auth.srzxkj.com/docs/install.html) · [🐳 Docker 完整安装与使用教程](https://auth.srzxkj.com/docs/docker-install.html) | **10** | [地区限制、禁IDC机房与真假蜘蛛](https://auth.srzxkj.com/docs/geo-idc-spider.html) |
 | **03** | [7天免费试用、商业授权与换绑](https://auth.srzxkj.com/docs/license.html) | **11** | [隐形蜜罐防采集、防盗链与脱敏](https://auth.srzxkj.com/docs/anti-scrape-hotlink.html) |
 | **04** | [概览大盘与攻击报表环形图](https://auth.srzxkj.com/docs/overview-report.html) | **12** | [黑白名单、封禁池与 ipset 内核丢包](https://auth.srzxkj.com/docs/lists-banpool.html) |
 | **05** | [网站防护矩阵与单站独立策略](https://auth.srzxkj.com/docs/site-protection.html) | **13** | [25维自定义规则语法与 8 大实战模板](https://auth.srzxkj.com/docs/custom-rules.html) |
