@@ -41,5 +41,5 @@ curl -fsSL https://auth.srzxkj.com/downloads/install_standalone_linux.sh | bash
 
 ---
 
-## 🎁 7-Day Free Pro Trial
-Click **`🎁 免费试用7天`** inside the WAF console (or enter license code `FREE-TRIAL-7D`) to activate a 7-day full-featured Pro certificate instantly without credit card binding. Visit **[https://auth.srzxkj.com](https://auth.srzxkj.com)** for commercial plans (starting at ¥9.9/month or 1.4 USDT/month).
+## 🎁 30-Day Free Pro Trial & Permanent Free Basic Tier
+Click **`🎁 免费试用 30 天`** inside the WAF console to activate a **30-day full-featured Enterprise Pro** certificate instantly without credit card binding. After the 30-day trial expires, your server **automatically continues running on the Permanent Free Basic tier** (retaining basic OWASP protection, standard CC defense, basic anti-headless blocking, IP/URL allow/deny lists, overview stats, and attack event logs) with zero downtime. Visit **[https://auth.srzxkj.com](https://auth.srzxkj.com)** for commercial plans (starting at ¥9.9/month or 1.4 USDT/month).

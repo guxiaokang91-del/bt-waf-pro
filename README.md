@@ -4,23 +4,23 @@
 
 <br>
 
-# 🛡️ 无头与Web防火墙 Pro (WAF Pro v3.2.7)
+# 🛡️ 无头与Web防火墙 Pro (WAF Pro v3.5.5)
 
-**宝塔免费版直接可用 · 企业级大屏 Web 应用防火墙 & 无头浏览器 / 高匿代理 / AI 爬虫专杀网关**
+**宝塔 WAF 防火墙免费可用 · 企业级大屏 Web 应用防火墙 & 无头浏览器 / 高匿代理 / AI 爬虫专杀网关**
 
-[![Version](https://img.shields.io/badge/Release-v3.2.7-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Version](https://img.shields.io/badge/Release-v3.5.5-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
-[![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
+[![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
-[![Free Trial](https://img.shields.io/badge/🎁%20免费试用-7天全功能专业版-ef4444?style=flat-square)](https://auth.srzxkj.com/)
+[![Free Trial](https://img.shields.io/badge/🎁%20免费试用-30天企业专业版%20·%20到期永久免费续用-ef4444?style=flat-square)](https://auth.srzxkj.com/)
 
-[**📦 下载安装包**](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest) · [**📖 1页纸客户快速上手与排错手册**](CUSTOMER_GUIDE.md) · [**📘 15章完整图文手册**](https://auth.srzxkj.com/docs/index.html) · [**🎁 免费领 7 天专业版**](https://auth.srzxkj.com/) · [**English README**](README_EN.md)
+[**📦 下载安装包**](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest) · [**📖 1页纸客户快速上手与排错手册**](CUSTOMER_GUIDE.md) · [**📘 15章完整图文手册**](https://auth.srzxkj.com/docs/index.html) · [**🎁 免费领 30 天企业版**](https://auth.srzxkj.com/) · [**English README**](README_EN.md)
 
 </div>
 
 ---
 
-## 🔥 v3.2.7 正式商业版 · 六大实战核心卖点
+## 🔥 WAF Pro 正式商业版 · 六大实战核心卖点
 
 > 经多台高并发生产服务器与 70+ 真实站点长期实战打磨，开箱即用、不伤收录、不误杀业务。
 
@@ -114,8 +114,9 @@ curl -fsSL https://auth.srzxkj.com/downloads/install_standalone_linux.sh | bash
 
 ## 🎁 免费体验与商业授权版本对比
 
-- **7 天免费全功能企业专业版试用（免绑卡、零门槛）**：安装完成后，点击控制台右上角 **【🎁 免费试用7天】**（或输入 `FREE-TRIAL-7D`），秒级自动签发 7 天企业专业版 RSA-2048 证书。
-- 🌐 **官方授权商城与自助换绑中心**：[https://auth.srzxkj.com](https://auth.srzxkj.com)（支持微信、支付宝扫码及 USDT-TRC20 全自动秒发卡与自助换绑 IP）
+- **30 天免费全功能企业专业版试用（免绑卡、零门槛）**：安装完成后，点击控制台右上角 **【🎁 免费试用 30 天】**（或前往官网一键领取），秒级自动签发 **30 天企业专业版** RSA-2048 授权证书。
+- **试用到期后可永久免费继续使用（不锁站、不中断业务）**：30 天企业专业版试用到期后，系统不会停机或阻断正常网站，**自动平滑降级为永久免费版继续使用**，持续免费保留：**基础 OWASP 防黑（SQLi/XSS/扫描/上传/恶意 UA）+ 常规 CC 防御 + 基础无头拦截 + 黑白名单管理 + 概览基础统计与防护事件日志**；如需地域/IDC 封锁、轻量监控报表、内核 `ipset` 丢包、抗 DDoS、防篡改或集群协同，随时按需升级即可。
+- 🌐 **官方授权商城与自助换绑中心**：[https://auth.srzxkj.com](https://auth.srzxkj.com)（支持支付宝 / 微信扫码及 USDT-TRC20 全自动秒发卡与自助换绑 IP）
 
 | 功能模块 | 🟢 单机基础版 (`¥9.9/月 · ¥79/年`) | 🔵 企业专业版 (`¥29/月 · ¥229/年`，推荐) | 🟣 集群旗舰版 (`¥99/月 · ¥799/年`) |
 | :--- | :---: | :---: | :---: |
@@ -141,7 +142,7 @@ curl -fsSL https://auth.srzxkj.com/downloads/install_standalone_linux.sh | bash
 | :--- | :--- | :--- | :--- |
 | **01** | [产品总览与 20 层检测流水线](https://auth.srzxkj.com/docs/index.html) | **09** | [自适应 CC 限流与紧急五秒盾](https://auth.srzxkj.com/docs/cc-shield.html) |
 | **02** | [下载与三端安装部署指南](https://auth.srzxkj.com/docs/install.html) · [🐳 Docker 完整安装与使用教程](https://auth.srzxkj.com/docs/docker-install.html) | **10** | [地区限制、禁IDC机房与真假蜘蛛](https://auth.srzxkj.com/docs/geo-idc-spider.html) |
-| **03** | [7天免费试用、商业授权与换绑](https://auth.srzxkj.com/docs/license.html) | **11** | [隐形蜜罐防采集、防盗链与脱敏](https://auth.srzxkj.com/docs/anti-scrape-hotlink.html) |
+| **03** | [30天免费试用、到期续用与商业授权](https://auth.srzxkj.com/docs/license.html) | **11** | [隐形蜜罐防采集、防盗链与脱敏](https://auth.srzxkj.com/docs/anti-scrape-hotlink.html) |
 | **04** | [概览大盘与攻击报表环形图](https://auth.srzxkj.com/docs/overview-report.html) | **12** | [黑白名单、封禁池与 ipset 内核丢包](https://auth.srzxkj.com/docs/lists-banpool.html) |
 | **05** | [网站防护矩阵与单站独立策略](https://auth.srzxkj.com/docs/site-protection.html) | **13** | [25维自定义规则语法与 8 大实战模板](https://auth.srzxkj.com/docs/custom-rules.html) |
 | **06** | [防护事件检索与 HTTP 报文取证](https://auth.srzxkj.com/docs/events-logs.html) | **14** | [多机主从集群同步、告警与 IP 库更新](https://auth.srzxkj.com/docs/cluster-alert-ipdb.html) |
