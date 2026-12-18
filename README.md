@@ -14,6 +14,7 @@
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
 [![Free Trial](https://img.shields.io/badge/🎁%20免费试用-30天企业专业版%20·%20到期永久免费续用-ef4444?style=flat-square)](https://auth.srzxkj.com/)
 [![Affiliate](https://img.shields.io/badge/🤝%20合伙人推广-立赚25%25返佣-059669?style=flat-square)](https://auth.srzxkj.com/aff)
+[![QQ Group](https://img.shields.io/badge/👥%20官方交流QQ群-1140722615-0284c7?style=flat-square)](https://auth.srzxkj.com/)
 
 [**📦 下载安装包**](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest) · [**📖 快速上手手册**](CUSTOMER_GUIDE.md) · [**📘 15章图文手册**](https://auth.srzxkj.com/docs/index.html) · [**🎁 免费领 30 天企业版**](https://auth.srzxkj.com/) · [**🤝 推广赚 25% 返佣**](https://auth.srzxkj.com/aff) · [**English README**](README_EN.md)
 
