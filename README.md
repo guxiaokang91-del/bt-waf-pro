@@ -4,17 +4,18 @@
 
 <br>
 
-# 🛡️ 无头与Web防火墙 Pro (WAF Pro v3.5.5)
+# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.10)
 
-**宝塔 WAF 防火墙免费可用 · 企业级大屏 Web 应用防火墙 & 无头浏览器 / 高匿代理 / AI 爬虫专杀网关**
+**卓翔安全出品 · 宝塔免费 WAF 插件 & 专杀无头浏览器 / 高匿代理 / AI 爬虫的内核级 Web 防火墙**
 
-[![Version](https://img.shields.io/badge/Release-v3.5.5-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Version](https://img.shields.io/badge/Release-v3.5.10-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
 [![Free Trial](https://img.shields.io/badge/🎁%20免费试用-30天企业专业版%20·%20到期永久免费续用-ef4444?style=flat-square)](https://auth.srzxkj.com/)
+[![Affiliate](https://img.shields.io/badge/🤝%20合伙人推广-立赚25%25返佣-059669?style=flat-square)](https://auth.srzxkj.com/aff)
 
-[**📦 下载安装包**](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest) · [**📖 1页纸客户快速上手与排错手册**](CUSTOMER_GUIDE.md) · [**📘 15章完整图文手册**](https://auth.srzxkj.com/docs/index.html) · [**🎁 免费领 30 天企业版**](https://auth.srzxkj.com/) · [**English README**](README_EN.md)
+[**📦 下载安装包**](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest) · [**📖 快速上手手册**](CUSTOMER_GUIDE.md) · [**📘 15章图文手册**](https://auth.srzxkj.com/docs/index.html) · [**🎁 免费领 30 天企业版**](https://auth.srzxkj.com/) · [**🤝 推广赚 25% 返佣**](https://auth.srzxkj.com/aff) · [**English README**](README_EN.md)
 
 </div>
 
