@@ -2,16 +2,16 @@
 
 <img src="assets/hero-banner.svg" alt="Anti-Headless & WAF Pro v3.2 Architecture" width="100%">
 
-# 🛡️ Anti-Headless & WAF Pro (v3.2)
+# 🛡️ ZhuoDun WAF · Anti-Headless & WAF Pro (v3.5.24)
 
 **High-Performance OpenResty Web Application Firewall & Headless Browser / Proxy Bot Mitigation Gateway**
 
-[![Release](https://img.shields.io/badge/Release-v3.2.0-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases)
+[![Release](https://img.shields.io/badge/Release-v3.5.24-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![OpenResty](https://img.shields.io/badge/Engine-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
-[![Platform](https://img.shields.io/badge/Platform-Baota%20Panel%20%7C%20Linux%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
+[![Platform](https://img.shields.io/badge/Platform-Baota%20Panel%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Documentation](https://img.shields.io/badge/Docs-15%20Chapters-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
 
-[**中文文档 (Chinese README)**](README.md) · [**Official Downloads**](https://auth.srzxkj.com/#downloads) · [**Full Documentation**](https://auth.srzxkj.com/docs/index.html) · [**7-Day Free Pro Trial**](https://auth.srzxkj.com/)
+[**中文文档 (Chinese README)**](README.md) · [**Official Downloads**](https://auth.srzxkj.com/#downloads) · [**Full Documentation**](https://auth.srzxkj.com/docs/index.html) · [**30-Day Free Pro Trial**](https://auth.srzxkj.com/)
 
 </div>
 

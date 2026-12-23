@@ -4,11 +4,11 @@
 
 <br>
 
-# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.10)
+# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.24)
 
 **卓翔安全出品 · 宝塔免费 WAF 插件 & 专杀无头浏览器 / 高匿代理 / AI 爬虫的内核级 Web 防火墙**
 
-[![Version](https://img.shields.io/badge/Release-v3.5.10-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Version](https://img.shields.io/badge/Release-v3.5.24-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
@@ -20,6 +20,19 @@
 [**📦 下载安装包**](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest) · [**📖 快速上手手册**](CUSTOMER_GUIDE.md) · [**📘 15章图文手册**](https://auth.srzxkj.com/docs/index.html) · [**🎁 免费领 30 天企业版**](https://auth.srzxkj.com/) · [**🤝 推广赚 25% 返佣**](https://auth.srzxkj.com/aff) · [**English README**](README_EN.md)
 
 </div>
+
+---
+
+## 🆕 v3.5.24 最新版本亮点（2026-12-23）
+
+- **🔧 Lua 共享字典自动巡检与一键自愈**：彻底根治高防多 IP / 自定义 Nginx 环境下 `lua_shared_dict bt_anti_headless` 缺失导致的面板空白与规则跳过问题，支持 60 秒后台自检与顶部一键修复。
+- **🌐 HTTPS 跳转与 Chrome 验证零循环**：全面修复 HTTP→HTTPS 跳转后 Chrome `Partitioned`（CHIPS）Cookie 冲突导致的验证页无限转圈问题，验证通过率 100%。
+- **🛡️ 全局 HTTP 层 Slowloris 防慢速连接**：L7 防慢速攻击规则升级下沉至全局 `http` 块，实测 `slowhttptest` 并发慢速攻击下 0 负载稳抗。
+- **⚡ 稳定性与多 IP 兼容全面加固**：
+  - 修复宝塔面板自定义规则/接口限流保存时的保留参数冲突；
+  - 修复多 IP 独立监听与重复 `default_server` 导致的重载端口冲突；
+  - 防护大屏全面启用 SQLite `WAL` 模式与高并发重试，彻底告别 `database is locked`；
+  - 永久硬件 UUID 机器码（同机重装系统不变）+ 5 大核心模块 RSA-2048 完整性防篡改签名校验 + OTA 热升级零中断。
 
 ---
 
