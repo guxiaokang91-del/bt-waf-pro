@@ -4,11 +4,11 @@
 
 <br>
 
-# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.24)
+# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.25)
 
 **卓翔安全出品 · 宝塔免费 WAF 插件 & 专杀无头浏览器 / 高匿代理 / AI 爬虫的内核级 Web 防火墙**
 
-[![Version](https://img.shields.io/badge/Release-v3.5.24-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Version](https://img.shields.io/badge/Release-v3.5.25-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
@@ -22,6 +22,14 @@
 </div>
 
 ---
+
+## 🆕 v3.5.25 最新版本亮点（2026-12-23）
+
+- **🤖 轻量级「AI 安全分析与规则生成助手」**：支持配置 DeepSeek / 通义千问 / OpenAI / 任意 OpenAI 兼容接口（免 Key 亦内置免费本地极速诊断），自动聚合近期攻击特征并输出可一键点击生效的防护规则 / 防护例外 / IP 封禁建议。
+- **🔎 EdgeOne 风格「7 维多维攻击特征 TOP 聚合」+ `X-WAF-Request-Id` 追踪**：在防护事件页一键按 IP / `/24` 网段 / Path / UA / 规则 / 地区 / 站点联动钻取，全链路注入 `X-WAF-Request-Id` 支持秒级反查日志。
+- **🛡️ 独立「防护例外（精细跳过）」+ 🗂️「复用型 IP 组」**：可针对支付回调 / Webhook / 健康检查单独跳过滑块、CC 或 OWASP 而不必全站白名单；复用型 IP 组支持 `.txt/.csv` 批量导入并在规则中直接引用。
+- **⚙️ 27 维自定义规则（`AND / OR` + 观察模式 + 空条件防呆）+ 🤖 8 大分类可视化 Bot 库**：新增 `observe` 灰度观察模式、`GPTBot / DeepSeekBot / ClaudeBot / PerplexityBot` 独立覆盖开关（叠加 FCrDNS 真蜘蛛防伪造）。
+- **📥 独立版新增「宝塔 / 1Panel 站点与 SSL 证书一键导入」**：支持本机宝塔目录免密直读（自动同步 SSL 证书）与远程宝塔 / 1Panel API 批量拉取导入。
 
 ## 🆕 v3.5.24 最新版本亮点（2026-12-23）
 
