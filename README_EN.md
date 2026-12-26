@@ -11,7 +11,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Baota%20Panel%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Documentation](https://img.shields.io/badge/Docs-15%20Chapters-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
 
-[**中文文档 (Chinese README)**](README.md) · [**Official Downloads**](https://auth.srzxkj.com/#downloads) · [**Full Documentation**](https://auth.srzxkj.com/docs/index.html) · [**30-Day Free Pro Trial**](https://auth.srzxkj.com/)
+[**中文文档 (Chinese README)**](README.md) · [**Official Downloads**](https://auth.srzxkj.com/#downloads) · [**Full Documentation**](https://auth.srzxkj.com/docs/index.html) · [**Anti-Headless Guide**](https://auth.srzxkj.com/docs/anti-headless.html) · [**CC Shield & ipset**](https://auth.srzxkj.com/docs/cc-shield.html) · [**Case Studies**](https://auth.srzxkj.com/articles/bt-cc-attack-cpu-100.html) · [**30-Day Free Pro Trial**](https://auth.srzxkj.com/)
 
 </div>
 

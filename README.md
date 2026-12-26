@@ -17,7 +17,7 @@
 [![QQ Group](https://img.shields.io/badge/👥%20官方交流QQ群-1140722615-0284c7?style=flat-square)](https://auth.srzxkj.com/)
 [![Telegram Group](https://img.shields.io/badge/✈️%20Telegram%20交流群-点击加入-26A5E4?style=flat-square)](https://t.me/+dCsqg8JqQnY4OWI9)
 
-[**📦 下载安装包**](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest) · [**📖 快速上手手册**](CUSTOMER_GUIDE.md) · [**📘 15章图文手册**](https://auth.srzxkj.com/docs/index.html) · [**🎁 免费领 30 天企业版**](https://auth.srzxkj.com/) · [**🤝 推广赚 25% 返佣**](https://auth.srzxkj.com/aff) · [**English README**](README_EN.md)
+[**📦 下载安装包**](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest) · [**📖 快速上手手册**](CUSTOMER_GUIDE.md) · [**📘 15章图文手册**](https://auth.srzxkj.com/docs/index.html) · [**📚 实战防CC专栏**](https://auth.srzxkj.com/articles/index.html) · [**🎁 免费领 30 天企业版**](https://auth.srzxkj.com/) · [**🤝 推广赚 25% 返佣**](https://auth.srzxkj.com/aff) · [**English README**](README_EN.md)
 
 </div>
 
@@ -163,6 +163,18 @@ curl -fsSL https://auth.srzxkj.com/downloads/install_standalone_linux.sh | bash
 | **抗 DDoS 护盾（L4/L7）+ 网页防篡改自愈中心 + 轻量级自我学习引擎** | — | ✅ **企业版专属** | ✅ |
 | **多节点 Master-Agent 集群中控（策略/规则/封禁池秒级全网同步）** | — | — | ✅ **旗舰版独享** |
 | **政企内网隔离免心跳永久离线证书（RSA-2048）** | — | — | ✅ **旗舰版独享** |
+
+---
+
+## 🔥 实战攻防专栏与核心技术详解（深层直达）
+
+- 🛡️ [无头浏览器与硬件探针识别原理（Playwright / Puppeteer / Selenium 专杀）](https://auth.srzxkj.com/docs/anti-headless.html)
+- ⚡ [自适应 CC 限流、紧急五秒盾与高负载一键应急防护](https://auth.srzxkj.com/docs/cc-shield.html) · [高负载应急与 ipset 内核丢包详解](https://auth.srzxkj.com/docs/auto-emergency-ipset.html)
+- 🔥 [宝塔服务器被 CC 攻击 CPU 100% 怎么办？5 步应急止血与自动防护方案](https://auth.srzxkj.com/articles/bt-cc-attack-cpu-100.html)
+- 🤖 [Nginx / OpenResty 如何精准拦截 HeadlessChrome 与高匿代理采集爬虫](https://auth.srzxkj.com/articles/nginx-block-headless-browser.html)
+- 🚀 [Linux 内核 ipset 0-CPU 网卡直丢抗大并发 CC 攻击实战](https://auth.srzxkj.com/articles/ipset-kernel-drop-cc.html)
+- 🕷️ [SEO 真蜘蛛 FCrDNS 双向验真放行与伪造假蜘蛛识破防误杀指南](https://auth.srzxkj.com/articles/spider-whitelist-anti-fake-bot.html)
+- 📚 [查看全部实战技术专栏与排障案例](https://auth.srzxkj.com/articles/index.html)
 
 ---
 
