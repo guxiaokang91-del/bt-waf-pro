@@ -4,11 +4,11 @@
 
 <br>
 
-# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.25)
+# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.31)
 
 **卓翔安全出品 · 宝塔免费 WAF 插件 & 专杀无头浏览器 / 高匿代理 / AI 爬虫的内核级 Web 防火墙**
 
-[![Version](https://img.shields.io/badge/Release-v3.5.25-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Version](https://img.shields.io/badge/Release-v3.5.31-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
@@ -23,7 +23,15 @@
 
 ---
 
-## 🆕 v3.5.25 最新版本亮点（2026-12-23）
+## 🆕 v3.5.31 最新版本亮点（2026-12-26）
+
+- **📊 网站监控报表「全量无截断流式引擎 + 历史归档融合」**：自动兼容宝塔 `history_backups/*.log.gz` 与 `logrotate` 历史压缩日志，新增 **「前天」** 时间维度（支持今日 / 昨日 / 前天 / 近 7 天 / 全部），40 万+ 日志行全量精确加和零误差，不可变归档摘要本地缓存命中仅需 `60ms`（依然零额外守护进程、省内存磁盘）。
+- **🕷️ SEO 蜘蛛报表深度升级（总量 + 链接 + 重复抓取）**：每类蜘蛛卡片直接展示 **真实抓取总次数 / 独立链接数 / 重复抓取次数 / 蜘蛛 IP 数**，新增 **「🔗 蜘蛛抓取链接 TOP 榜」** 精准识别重复抓取与 200/异常状态码，并补齐 `Claude-SearchBot` / `Claude-User` 等 AI 爬虫识别。
+- **✅ 真实访客 IP 与拦截/验证 IP 彻底分离**：站点总览将「真实浏览量 (PV) / 真实访客 IP」与「拦截/验证 IP」独立分卡，剔除滑块验证接口噪音；高消耗 IP 排行新增 **「真实访客 / 拦截验证 / 蜘蛛 IP」** 三路一键切换。
+- **🎭 防护事件「假蜘蛛详情」专项化 + 全量 WAF 日志扫描**：防护事件页聚焦伪造假蜘蛛拦截（自动识别冒充百度/谷歌/神马/搜狗等目标与独立 IP 数），采用全量字节流预筛扫描（90 MB 大日志仅 ~1s），不遗漏任何历史假蜘蛛；真蜘蛛统一归口监控报表并支持一键直达跳转。
+- **🔧 全局钩子自愈保护 & HTTP/HTTPS 面板全兼容**：修复 Lua 共享字典自愈时可能覆盖全局 `access_by_lua_file` 的隐患，确保单/多站永不掉挂；全面兼容纯 HTTP 宝塔面板（含非 HTTPS 环境剪贴板复制降级兜底）。
+
+## 🆕 v3.5.25 版本亮点（2026-12-23）
 
 - **🤖 轻量级「AI 安全分析与规则生成助手」**：支持配置 DeepSeek / 通义千问 / OpenAI / 任意 OpenAI 兼容接口（免 Key 亦内置免费本地极速诊断），自动聚合近期攻击特征并输出可一键点击生效的防护规则 / 防护例外 / IP 封禁建议。
 - **🔎 EdgeOne 风格「7 维多维攻击特征 TOP 聚合」+ `X-WAF-Request-Id` 追踪**：在防护事件页一键按 IP / `/24` 网段 / Path / UA / 规则 / 地区 / 站点联动钻取，全链路注入 `X-WAF-Request-Id` 支持秒级反查日志。

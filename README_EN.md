@@ -2,11 +2,11 @@
 
 <img src="assets/hero-banner.svg" alt="Anti-Headless & WAF Pro v3.2 Architecture" width="100%">
 
-# 🛡️ ZhuoDun WAF · Anti-Headless & WAF Pro (v3.5.25)
+# 🛡️ ZhuoDun WAF · Anti-Headless & WAF Pro (v3.5.31)
 
 **High-Performance OpenResty Web Application Firewall & Headless Browser / Proxy Bot Mitigation Gateway**
 
-[![Release](https://img.shields.io/badge/Release-v3.5.25-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Release](https://img.shields.io/badge/Release-v3.5.31-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![OpenResty](https://img.shields.io/badge/Engine-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-Baota%20Panel%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Documentation](https://img.shields.io/badge/Docs-15%20Chapters-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
