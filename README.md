@@ -4,11 +4,11 @@
 
 <br>
 
-# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.34)
+# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.35)
 
 **卓翔安全出品 · 宝塔免费 WAF 插件 & 专杀无头浏览器 / 高匿代理 / AI 爬虫的内核级 Web 防火墙**
 
-[![Version](https://img.shields.io/badge/Release-v3.5.34-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Version](https://img.shields.io/badge/Release-v3.5.35-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
@@ -23,7 +23,12 @@
 
 ---
 
-## 🆕 v3.5.34 最新版本亮点（2026-12-27）
+## 🆕 v3.5.35 最新版本亮点（2026-12-27）
+
+- **🖼️ HTTP/2 多图页同源子资源并发保护（根治图库/详情页百图并发误封）**：在 L7 抗 DDoS 每秒突发引擎（`DDOS_L7_DROP`）与静态资源快路径中，精准识别浏览器同源 HTTP/2 图片/样式/脚本子资源（`Sec-Fetch-Dest: image/style/script/font/media` + 同源 `Sec-Fetch-Site` / `Referer`，完整兼容 `/image?url=...` 等无后缀动态图床代理接口），独立赋予 `≥400/s` 突发通道，彻底杜绝单页加载上百张海报时误触 `DDOS_L7_DROP` 封禁真人 IP，同时对直接 HTML 洪泛保持原阈值毫秒级封堵。
+- **🌐 浏览器版本号基线适配**：将智能攻击分析中的异常未来版本号阈值上调至 `Chrome/200+`、`Firefox/200+`，完美兼容 2026 最新版 Chrome / Firefox 真实浏览器。
+
+## 🆕 v3.5.34 版本亮点（2026-12-27）
 
 - **🧠 概览页「智能攻击画像与一键精准止血建议」（100% 本地零 Key 实时分析）**：自动分析近 2 小时拦截日志，识别 **海外代理直刷深层路径**、**伪造未来版本号 UA 模板**、**持续轰炸的纯垃圾机房/商业爬虫 `/24` 网段** 与 **高频垃圾单 IP**，直接在概览顶部推送可一键点击生效的精准规则与永久封禁建议（比全站应急零误伤 SEO 与搜索访客）。
 - **🗑️ 纯垃圾机房 / 恶意爬虫持续轰炸全自动永久拉黑 + 内核 `ipset` 下沉**：后台每 5 分钟巡检并联动单 IP 实时追踪（同步补齐 `TLS_H1_DROP` / `PROXY_DROP` 自动拉黑），对 1 小时内持续轰炸达阈值（默认 `/24` 需 ≥3 个不同攻击 IP 且 ≥300 次、单 IP ≥80 次）且 **0 真机验证通过、0 蜘蛛/白名单/CF 重合** 的纯垃圾来源自动加入黑名单并下沉 `ipset`（自我学习页可自定义阈值，黑白名单随时解封）。
