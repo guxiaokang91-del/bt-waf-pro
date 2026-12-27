@@ -4,11 +4,11 @@
 
 <br>
 
-# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.36)
+# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.37)
 
 **卓翔安全出品 · 宝塔免费 WAF 插件 & 专杀无头浏览器 / 高匿代理 / AI 爬虫的内核级 Web 防火墙**
 
-[![Version](https://img.shields.io/badge/Release-v3.5.36-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Version](https://img.shields.io/badge/Release-v3.5.37-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
@@ -23,7 +23,14 @@
 
 ---
 
-## 🆕 v3.5.36 最新版本亮点（2026-12-27）
+## 🆕 v3.5.37 最新版本亮点（2026-12-27）
+
+- **⚡ 网站监控报表 & 假蜘蛛详情「增量字节偏移断点缓存引擎」（50×~200× 极速秒开）**：
+  - **监控报表（含蜘蛛报表 / 状态码 / URI / 高消耗 IP）**：根治活跃日志持续写入导致精确文件大小匹配永远失效（单次打开重复全量扫两遍耗时 9.5 秒）的瓶颈；升级为 `inode + 字节偏移` 增量断点引擎——20 秒 / 512 KB 内零解析热命中（`4,785 ms → 23.6 ms`，快 **202×**），超时后通过 `f.seek(offset)` 仅增量解析尾部新增行并精确合并（`87.8 ms`，快 **55×**），数据 100% 精确无截断。
+  - **🎭 假蜘蛛详情**：为 `anti_headless.log` 新增独立增量断点缓存，并仅对最新 ≤300 条 `SPIDER_LIMIT` 执行明细富化，彻底消除 70MB+ 大日志每次点击全量重扫卡顿（`1,364 ms → 6.9 ms` 热命中 / `15.7 ms` 增量追加，快 **87×~197×**）。
+  - **📍 离线 GeoIP 库进程级常驻复用**：将 `geo_ipv4.bin` 缓存提升至类级共享，避免宝塔面板每次请求重复加载，进一步压低日志查询延迟。
+
+## 🆕 v3.5.36 版本亮点（2026-12-27）
 
 - **📍 滑块真机验证放行/拦截日志归属地精确修复（含历史记录即时回显）**：为滑块 `slide_verified` / `slide_bot_reject` 日志补齐 `geo=` 归属地字段，并在面板日志解析层接入离线 `geo_ipv4.bin` 极速二分反查兜底，彻底消除「真机验证放行记录」中大量国内宽带 IP 显示「未知」的误导，新旧记录全部精确展示省市/国家（如 `中国/江苏省`、`中国/海南省`）。
 
