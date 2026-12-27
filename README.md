@@ -4,11 +4,11 @@
 
 <br>
 
-# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.32)
+# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.33)
 
 **卓翔安全出品 · 宝塔免费 WAF 插件 & 专杀无头浏览器 / 高匿代理 / AI 爬虫的内核级 Web 防火墙**
 
-[![Version](https://img.shields.io/badge/Release-v3.5.32-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Version](https://img.shields.io/badge/Release-v3.5.33-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
@@ -23,7 +23,14 @@
 
 ---
 
-## 🆕 v3.5.32 最新版本亮点（2026-12-27）
+## 🆕 v3.5.33 最新版本亮点（2026-12-27）
+
+- **🚨 多站点应急/强防状态全景可视化 & 单站一键解除**：
+  - **概览顶部告警条**：无论自动应急、手工应急、单站开启还是 QPS 自动熔断，首页横幅直接列出所有应急中站点胶囊（标注来源 + 无感盾/滑块模式 + 剩余倒计时），支持单站 `×解除`、一键筛选应急站点与一键全撤；
+  - **网站防护列表**：新增 **「🚨 仅看应急中 (N)」** 筛选按钮、应急站点浅红行高亮与域名下方状态标签（完整兼容多域名 vhost），支持行内 1 秒点 `[解除]`；
+  - **应急助手弹窗**：顶部直出「当前处于应急 / 强防状态的站点清单表」，多站运维一目了然。
+
+## 🆕 v3.5.32 版本亮点（2026-12-27）
 
 - **🕷️ 百度/谷歌落地页质检与渲染爬虫全路径豁免（SEO 零误杀）**：补齐百度移动落地页体验/质检段（`180.97.39.0/24`、`180.97.106.0/24`、`36.155.132.0/24`、`110.242.68.0/24` 等），官方搜索引擎蜘蛛 CIDR 即使以普通手机/桌面浏览器 UA 访问落地页，也将全程豁免 `drop_idc`、紧急强防、自我学习与 CC 限流，杜绝因质检吃 503 导致抓取额度被锁死。
 - **🔍 搜索来路真实访客防误伤保护（带防伪造限频）**：真实搜索点击（手机百度 `m.baidu.com`/`baiduboxapp`、走海外代理/机房 IP 访问的 Google 中文用户、Bing/搜狗/360/神马）在满足真实现代浏览器 `HTTP/2` + `Sec-Fetch` + 每 IP 人工速率上限（≤25 次/分钟）前提下，免受 `drop_idc` 直接 444 断连和紧急模式 503 滑块弹窗，确保统计脚本（`hm.js`）正常加载；高并发伪造搜索 Referer 爬虫仍会被精准拦截。
