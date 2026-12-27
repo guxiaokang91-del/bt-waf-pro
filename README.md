@@ -4,11 +4,11 @@
 
 <br>
 
-# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.31)
+# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.32)
 
 **卓翔安全出品 · 宝塔免费 WAF 插件 & 专杀无头浏览器 / 高匿代理 / AI 爬虫的内核级 Web 防火墙**
 
-[![Version](https://img.shields.io/badge/Release-v3.5.31-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Version](https://img.shields.io/badge/Release-v3.5.32-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
@@ -23,7 +23,13 @@
 
 ---
 
-## 🆕 v3.5.31 最新版本亮点（2026-12-26）
+## 🆕 v3.5.32 最新版本亮点（2026-12-27）
+
+- **🕷️ 百度/谷歌落地页质检与渲染爬虫全路径豁免（SEO 零误杀）**：补齐百度移动落地页体验/质检段（`180.97.39.0/24`、`180.97.106.0/24`、`36.155.132.0/24`、`110.242.68.0/24` 等），官方搜索引擎蜘蛛 CIDR 即使以普通手机/桌面浏览器 UA 访问落地页，也将全程豁免 `drop_idc`、紧急强防、自我学习与 CC 限流，杜绝因质检吃 503 导致抓取额度被锁死。
+- **🔍 搜索来路真实访客防误伤保护（带防伪造限频）**：真实搜索点击（手机百度 `m.baidu.com`/`baiduboxapp`、走海外代理/机房 IP 访问的 Google 中文用户、Bing/搜狗/360/神马）在满足真实现代浏览器 `HTTP/2` + `Sec-Fetch` + 每 IP 人工速率上限（≤25 次/分钟）前提下，免受 `drop_idc` 直接 444 断连和紧急模式 503 滑块弹窗，确保统计脚本（`hm.js`）正常加载；高并发伪造搜索 Referer 爬虫仍会被精准拦截。
+- **🤖 自动高负载应急撤防 Bug 根治 & 默认改用无感五秒盾**：修复多站点机器下低威胁背景拦截噪音（`SPIDER_LIMIT`/`ABROAD_DROP`/`TLS_H1_DROP`）卡死自动撤防计时的 Bug，改为按真实高危 CC/突发攻击计数 + 负载/QPS 判断并增加兜底自动撤防机制；同时自动应急触发时默认切入无感 JS 五秒盾（`shield`）而非强弹手动滑块（`slide`），并修复单站点 `under_attack_action` 生效优先级。
+
+## 🆕 v3.5.31 版本亮点（2026-12-26）
 
 - **📊 网站监控报表「全量无截断流式引擎 + 历史归档融合」**：自动兼容宝塔 `history_backups/*.log.gz` 与 `logrotate` 历史压缩日志，新增 **「前天」** 时间维度（支持今日 / 昨日 / 前天 / 近 7 天 / 全部），40 万+ 日志行全量精确加和零误差，不可变归档摘要本地缓存命中仅需 `60ms`（依然零额外守护进程、省内存磁盘）。
 - **🕷️ SEO 蜘蛛报表深度升级（总量 + 链接 + 重复抓取）**：每类蜘蛛卡片直接展示 **真实抓取总次数 / 独立链接数 / 重复抓取次数 / 蜘蛛 IP 数**，新增 **「🔗 蜘蛛抓取链接 TOP 榜」** 精准识别重复抓取与 200/异常状态码，并补齐 `Claude-SearchBot` / `Claude-User` 等 AI 爬虫识别。
