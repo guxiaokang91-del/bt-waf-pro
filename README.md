@@ -4,11 +4,11 @@
 
 <br>
 
-# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.37)
+# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.38)
 
 **卓翔安全出品 · 宝塔免费 WAF 插件 & 专杀无头浏览器 / 高匿代理 / AI 爬虫的内核级 Web 防火墙**
 
-[![Version](https://img.shields.io/badge/Release-v3.5.37-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Version](https://img.shields.io/badge/Release-v3.5.38-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
@@ -23,7 +23,14 @@
 
 ---
 
-## 🆕 v3.5.37 最新版本亮点（2026-12-27）
+## 🆕 v3.5.38 最新版本亮点（2026-12-27）
+
+- **🧠 智能攻击建议防误伤升级（无感五秒盾替代硬 444 + 阈值降噪）**：
+  - 将「海外非搜索直刷深层路径」建议的默认动作从 `444 直接断连` 升级为 **`verify_silent`（无感五秒盾）**：脚本与代理爬虫直接挡下，而**海外收藏夹 / 浏览器直接输入网址 / 挂梯子访问的真人**自动通过 JS 无感校验领通行 Cookie 畅通访问，**真正零误封**（同时继续自动豁免官方真蜘蛛与搜索来路）；
+  - 将触发阈值从 `40 次/2小时` 上调至 **`150 次/2小时`**，过滤零星背景扫描噪点；并在建议条内置 **「📋 自定义规则」「🚫 黑白名单」** 一键直达管理按钮，已应用规则/封禁随时可查、可改、可删。
+- **🏷️ 面板全局版本号常驻展示与一键检测更新**：在顶部导航栏与概览引擎状态栏常驻显示当前版本号徽标（如 `v3.5.38`），点击即可查看版本详情、更新日志或执行一键无损 OTA 热升级。
+
+## 🆕 v3.5.37 版本亮点（2026-12-27）
 
 - **⚡ 网站监控报表 & 假蜘蛛详情「增量字节偏移断点缓存引擎」（50×~200× 极速秒开）**：
   - **监控报表（含蜘蛛报表 / 状态码 / URI / 高消耗 IP）**：根治活跃日志持续写入导致精确文件大小匹配永远失效（单次打开重复全量扫两遍耗时 9.5 秒）的瓶颈；升级为 `inode + 字节偏移` 增量断点引擎——20 秒 / 512 KB 内零解析热命中（`4,785 ms → 23.6 ms`，快 **202×**），超时后通过 `f.seek(offset)` 仅增量解析尾部新增行并精确合并（`87.8 ms`，快 **55×**），数据 100% 精确无截断。
