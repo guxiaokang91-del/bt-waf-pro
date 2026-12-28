@@ -4,11 +4,11 @@
 
 <br>
 
-# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.39)
+# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.40)
 
 **卓翔安全出品 · 宝塔免费 WAF 插件 & 专杀无头浏览器 / 高匿代理 / AI 爬虫的内核级 Web 防火墙**
 
-[![Version](https://img.shields.io/badge/Release-v3.5.39-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Version](https://img.shields.io/badge/Release-v3.5.40-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
@@ -23,7 +23,14 @@
 
 ---
 
-## 🆕 v3.5.39 最新版本亮点（2026-12-28）
+## 🆕 v3.5.40 最新版本亮点（2026-12-28）
+
+- **✨ 自动应急「按本机 CPU + 物理内存智能算值」+ 防 OOM 内存联动（彻底小白免计算）**：
+  - 安装与初始化自动检测宿主机 CPU 核数与物理内存，分 5 档自动填充最优保命阈值（`≤2G 小内存防OOM型 110%/85%`、`2C4G 轻量小机型 120%/85%`、`4C8G 标准中配型 150%/90%`、`8C16G 高配主力型 200%/92%`、`16C32G+ 旗舰型 250%/93%`）；
+  - 面板「负载诊断 / 应急助手」新增 **「✨ 按本机硬件智能填值（X核 X.XG）」** 一键按钮与输入实时 `≈绝对负载` 换算，不懂 Linux 负载的新手用户开箱即用；
+  - 新增 **物理内存爆满防 OOM 联动秒开**：当物理内存占用 `≥ 93%` 且可用 `≤ 256 MB` 同时负载 `≥ 100%` 时，不等 CPU 打满立即拉起无感五秒盾，防止小内存机被 OOM 杀掉 MySQL / Nginx。
+
+## 🆕 v3.5.39 版本亮点（2026-12-28）
 
 - **🛡️ 原生「保命兜底」自动高负载应急引擎重构（彻底根治误拉闸 · 核数自适应 · 零重启毫秒生效）**：
   - 废除旧版 `QPS≥35` 或 `近2分钟拦截≥100` 任一满足即误触发的 `OR` 逻辑，升级为严格 **`AND` 保命兜底**：**仅当【1 分钟负载% ≥ 150%（2核≈3.0 / 4核≈6.0 / 8核≈12.0）且 实时 CPU ≥ 90%】连续 2 分钟**才自动拉起**无感五秒盾**（`shield`，绝不默认强滑块）；极端过载（**负载% ≥ 300% 且 CPU ≥ 95%**）立刻秒开保命；
