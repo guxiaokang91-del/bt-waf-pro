@@ -4,11 +4,11 @@
 
 <br>
 
-# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.38)
+# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.39)
 
 **卓翔安全出品 · 宝塔免费 WAF 插件 & 专杀无头浏览器 / 高匿代理 / AI 爬虫的内核级 Web 防火墙**
 
-[![Version](https://img.shields.io/badge/Release-v3.5.38-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Version](https://img.shields.io/badge/Release-v3.5.39-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
@@ -23,7 +23,14 @@
 
 ---
 
-## 🆕 v3.5.38 最新版本亮点（2026-12-27）
+## 🆕 v3.5.39 最新版本亮点（2026-12-28）
+
+- **🛡️ 原生「保命兜底」自动高负载应急引擎重构（彻底根治误拉闸 · 核数自适应 · 零重启毫秒生效）**：
+  - 废除旧版 `QPS≥35` 或 `近2分钟拦截≥100` 任一满足即误触发的 `OR` 逻辑，升级为严格 **`AND` 保命兜底**：**仅当【1 分钟负载% ≥ 150%（2核≈3.0 / 4核≈6.0 / 8核≈12.0）且 实时 CPU ≥ 90%】连续 2 分钟**才自动拉起**无感五秒盾**（`shield`，绝不默认强滑块）；极端过载（**负载% ≥ 300% 且 CPU ≥ 95%**）立刻秒开保命；
+  - 采用 Lua 共享字典 `<2ms` 零重启热生效（严禁高载时执行 `nginx -s reload` 引发 OOM），自动写入应急快照并在概览/站点列表实时可见；当负载回落 ≤ `80%` 且 CPU ≤ `70%` 稳定满 `5` 分钟后全自动撤防还原原配置；
+  - 面板「负载诊断 / 应急助手」同步升级，支持 `80%~1500%` 自由调节并实时换算本机核数对应绝对负载值，同时修复低负载（如 CPU 10% / 负载 5%）仅因常规背景拦截达 80 次就被误判红字「CC 导致负载飙高」的诊断失真问题。
+
+## 🆕 v3.5.38 版本亮点（2026-12-27）
 
 - **🧠 智能攻击建议防误伤升级（无感五秒盾替代硬 444 + 阈值降噪）**：
   - 将「海外非搜索直刷深层路径」建议的默认动作从 `444 直接断连` 升级为 **`verify_silent`（无感五秒盾）**：脚本与代理爬虫直接挡下，而**海外收藏夹 / 浏览器直接输入网址 / 挂梯子访问的真人**自动通过 JS 无感校验领通行 Cookie 畅通访问，**真正零误封**（同时继续自动豁免官方真蜘蛛与搜索来路）；
