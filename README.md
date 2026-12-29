@@ -4,11 +4,11 @@
 
 <br>
 
-# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.40)
+# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.41)
 
 **卓翔安全出品 · 宝塔免费 WAF 插件 & 专杀无头浏览器 / 高匿代理 / AI 爬虫的内核级 Web 防火墙**
 
-[![Version](https://img.shields.io/badge/Release-v3.5.40-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Version](https://img.shields.io/badge/Release-v3.5.41-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
@@ -23,7 +23,14 @@
 
 ---
 
-## 🆕 v3.5.40 最新版本亮点（2026-12-28）
+## 🆕 v3.5.41 最新版本亮点（2026-12-29 · 代理池 & 无头浏览器深度识别大升级）
+
+- **🎯 静态资源前移 Chrome / 无头协议指纹核验（`PROXY_STATIC_FP`）**：彻底堵死旋转代理池专刷 `.jpg / .gif / .png / .js / .css` 绕过无头与 Client-Hints 校验的漏洞——凡 HTTPS 桌面 `Chrome/100+` 缺失 `Sec-CH-UA / Sec-Fetch-Mode / Sec-Fetch-Dest / Accept-Language` 或版本/系统指纹矛盾，即使请求图片后缀也当场 `444` 秒断（真桌面浏览器零误伤）；
+- **📱 移动端假冒无头 & 安卓拨号代理拦截（`PROXY_MOBILE_FP`）**：将 `HeadlessChrome / Playwright / Puppeteer` 拦截提前至移动端放行之前，精准拦杀伪造 HTTPS 现代 Android Chrome 却缺失 `Sec-Fetch / Accept-Language` 的拨号代理脚本（严格豁免微信、QQ、百度 App、夸克、UC、微博、WebView、各厂商自带浏览器与搜索引擎来路）；
+- **🧱 `/24` 旋转代理 404/410 风暴实时联动 Linux 内核 `ipset hash:net`（`PROXY_SUBNET_BAN`）**：在 `log_by_lua`（`telemetry.lua`）首行实时捕获所有 `404/410`（含 Nginx `location { return 410; }` 抢跑阶段）——同一 `/24` 代理段 60 秒内出现 `≥ 6` 个独立 IP 轰炸 `≥ 20` 次 `404/410` 且 `0` 次真机验证通过时，自动封段 30 分钟并下沉内核 `bt_ah_drop_net`（`hash:net` / `nftables`）网卡层 0 CPU 丢包（下沉前自动校验官方蜘蛛库与白名单，绝不误封）；
+- **🔒 堵死静态刷图「洗白」自学习 + `cluster_worker.py` 双层 `flock` 防雪崩**：仅携带真实 `Sec-Fetch-Dest` 的子资源才计入 `/24` 静态加载分；后台 cron 加装 `fcntl.flock` + `/usr/bin/flock -n` 双重排他锁与 50 秒硬超时，彻底根治 1C/2C 小内存服务器遭遇 443 攻击时的进程堆叠假死；👉 [查看 v3.5.41 完整攻防复盘](https://auth.srzxkj.com/articles/waf-v3541-rotating-proxy-static-fp-subnet-ipset.html)
+
+## 🆕 v3.5.40 版本亮点（2026-12-28）
 
 - **✨ 自动应急「按本机 CPU + 物理内存智能算值」+ 防 OOM 内存联动（彻底小白免计算）**：
   - 安装与初始化自动检测宿主机 CPU 核数与物理内存，分 5 档自动填充最优保命阈值（`≤2G 小内存防OOM型 110%/85%`、`2C4G 轻量小机型 120%/85%`、`4C8G 标准中配型 150%/90%`、`8C16G 高配主力型 200%/92%`、`16C32G+ 旗舰型 250%/93%`）；
