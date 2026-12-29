@@ -4,11 +4,11 @@
 
 <br>
 
-# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.41)
+# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.42)
 
 **卓翔安全出品 · 宝塔免费 WAF 插件 & 专杀无头浏览器 / 高匿代理 / AI 爬虫的内核级 Web 防火墙**
 
-[![Version](https://img.shields.io/badge/Release-v3.5.41-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Version](https://img.shields.io/badge/Release-v3.5.42-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
@@ -23,7 +23,13 @@
 
 ---
 
-## 🆕 v3.5.41 最新版本亮点（2026-12-29 · 代理池 & 无头浏览器深度识别大升级）
+## 🆕 v3.5.42 最新版本亮点（2026-12-29 · 「自我学习 2.0」自主日志分析 · 攻防归档 · 规则自愈）
+
+- **🧠 自主全站 Nginx + WAF 双源日志分析（每 5 分钟自动巡检 + 面板一键秒扫）**：彻底摆脱老式“纯内存学习重启即丢、看不见访问日志”的局限，自动尾读各站 Nginx 访问日志与 WAF 日志，精准识别 **旋转代理池 404/410 扫图风暴**、**分布式高匿/海外代理轰炸**、**热点死链路径刷爆** 以及 **SEO 搜索访客 503 误伤自检**；
+- **📚 攻防事件持久化归档台账（`learned_archives.json` · 重启永不丢）**：按站点自动整理归档完整攻击档案（总攻击次数、独立 IP 数、TOP 攻击路径、TOP 恶意 `/24` 网段、伪造高版本 Chrome 特征、已执行修复规则），支持面板一键溯源与清空；
+- **🛡️ 防御规则全自动修复 + 一键回滚**：发现实锤攻击后全自动执行两类零误杀自愈并毫秒热生效——① 自动封杀高频旋转代理 `/24` C 段并下沉 Linux 内核 `ipset hash:net`（自动校验 0 真机通过、与官方蜘蛛库及白名单 0 重合）；② 自动生成单站精准 `444` 自定义规则拦杀被狂刷的死链/坏图路径（自动豁免官方蜘蛛）；每起归档均提供 **「一键回滚规则」** 按钮随时撤销；👉 [查看 v3.5.42 自我学习 2.0 实战报告](https://auth.srzxkj.com/articles/waf-v3542-self-learning-2-autonomous-audit-auto-heal.html)
+
+## 🆕 v3.5.41 版本亮点（2026-12-29 · 代理池 & 无头浏览器深度识别大升级）
 
 - **🎯 静态资源前移 Chrome / 无头协议指纹核验（`PROXY_STATIC_FP`）**：彻底堵死旋转代理池专刷 `.jpg / .gif / .png / .js / .css` 绕过无头与 Client-Hints 校验的漏洞——凡 HTTPS 桌面 `Chrome/100+` 缺失 `Sec-CH-UA / Sec-Fetch-Mode / Sec-Fetch-Dest / Accept-Language` 或版本/系统指纹矛盾，即使请求图片后缀也当场 `444` 秒断（真桌面浏览器零误伤）；
 - **📱 移动端假冒无头 & 安卓拨号代理拦截（`PROXY_MOBILE_FP`）**：将 `HeadlessChrome / Playwright / Puppeteer` 拦截提前至移动端放行之前，精准拦杀伪造 HTTPS 现代 Android Chrome 却缺失 `Sec-Fetch / Accept-Language` 的拨号代理脚本（严格豁免微信、QQ、百度 App、夸克、UC、微博、WebView、各厂商自带浏览器与搜索引擎来路）；
