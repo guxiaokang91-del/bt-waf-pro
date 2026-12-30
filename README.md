@@ -4,11 +4,11 @@
 
 <br>
 
-# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.43)
+# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.44)
 
 **卓翔安全出品 · 宝塔免费 WAF 插件 & 专杀无头浏览器 / 高匿代理 / AI 爬虫的内核级 Web 防火墙**
 
-[![Version](https://img.shields.io/badge/Release-v3.5.43-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Version](https://img.shields.io/badge/Release-v3.5.44-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
@@ -23,7 +23,13 @@
 
 ---
 
-## 🆕 v3.5.43 最新版本亮点（2026-12-30 · 零误杀深度调优版）
+## 🆕 v3.5.44 最新版本亮点（2026-12-30 · OpenResty 内核性能与零泄漏紧急修复版）
+
+- **🔥 根治 OpenResty 每请求 `package.path / package.cpath` 无限拼接导致的 $O(N^2)$ 内存与 CPU 泄漏**：修复 `anti_headless.lua` 与 `telemetry_log.lua` 在 `access_by_lua_file` / `log_by_lua_file` 顶层每次 HTTP 请求重复拼接搜索路径的隐藏缺陷，升级为 Worker 级幂等单次初始化（`_G.__BT_AH_PKG_PATH_INIT` + 存在性校验），彻底消除高并发长运行时 Nginx worker 内存缓慢膨胀与字符串反复拷贝开销；
+- **⚡ 新增 Worker 级核心模块正/负缓存（`_G.__BT_AH_MOD_CACHE` / `_G.__BT_AH_TEL_MOD`）**：所有核心与可选子模块（含 `cjson`、`waf_rules`、`geo_ipv4`、`telemetry`、`semantic_waf`、`zh_s2t` 等）在每个 Nginx worker 生命周期内仅探测一次，缺失的可选模块缓存为 `false` 负结果，彻底根治每请求重复 `openat()` ENOENT 系统调用风暴；
+- **📉 生产环境实测**：高并发 4 核节点修复重载后，Nginx worker 系统态 CPU 暴降 **95%+**（整机 CPU 从 30% 降至 **1.2%**，空闲率 **98.9%**），worker 内存长期稳定不涨，强烈建议所有历史版本用户立刻一键热升级！👉 [查看 v3.5.44 底层排障复盘](https://auth.srzxkj.com/articles/openresty-lua-package-path-leak-openat-storm-v3544.html)
+
+## 🆕 v3.5.43 版本亮点（2026-12-30 · 零误杀深度调优版）
 
 - **✅ 彻底消除国内正常 Chrome 出现 `socket hang up`（444 断连）**：重构 `TLS_H1_DROP` 与 `missing_chrome_sec_headers` 国内外分层策略——仅对海外/IDC 机房的 HTTP/1.1 恶意脚本即时 `444`，对国内非机房真实用户（含经由企业/杀软 HTTP 代理的 Chrome 150~159）彻底告别粗暴断连，100% 稳定返回 `200`；
 - **📱 移动端原生豁免安卓 `Dalvik / okhttp` App 与弹幕/AJAX 接口**：修复 `PROXY_MOBILE_FP` 误拦原生安卓 App（`Dalvik/2.1.0`）拉取 `/dmku/?ac=dm` 等业务接口的问题，同时继续精准拦杀伪造型号/未来版本的拨号代理爬虫；
