@@ -4,11 +4,11 @@
 
 <br>
 
-# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.42)
+# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.43)
 
 **卓翔安全出品 · 宝塔免费 WAF 插件 & 专杀无头浏览器 / 高匿代理 / AI 爬虫的内核级 Web 防火墙**
 
-[![Version](https://img.shields.io/badge/Release-v3.5.42-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Version](https://img.shields.io/badge/Release-v3.5.43-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
@@ -23,7 +23,14 @@
 
 ---
 
-## 🆕 v3.5.42 最新版本亮点（2026-12-29 · 「自我学习 2.0」自主日志分析 · 攻防归档 · 规则自愈）
+## 🆕 v3.5.43 最新版本亮点（2026-12-30 · 零误杀深度调优版）
+
+- **✅ 彻底消除国内正常 Chrome 出现 `socket hang up`（444 断连）**：重构 `TLS_H1_DROP` 与 `missing_chrome_sec_headers` 国内外分层策略——仅对海外/IDC 机房的 HTTP/1.1 恶意脚本即时 `444`，对国内非机房真实用户（含经由企业/杀软 HTTP 代理的 Chrome 150~159）彻底告别粗暴断连，100% 稳定返回 `200`；
+- **📱 移动端原生豁免安卓 `Dalvik / okhttp` App 与弹幕/AJAX 接口**：修复 `PROXY_MOBILE_FP` 误拦原生安卓 App（`Dalvik/2.1.0`）拉取 `/dmku/?ac=dm` 等业务接口的问题，同时继续精准拦杀伪造型号/未来版本的拨号代理爬虫；
+- **🧩 静态指纹豁免 `/favicon.ico` 与 `/sw.js`**：消除 PWA Service Worker 后台静默更新与老客户端图标请求的零星误报；
+- **🛡️ 「自我学习 2.0」国内宽带 `/24` 防误封护栏**：自动识别待封 C 段归属——海外/机房代理段维持 `15次/4IP` 闪电封段下沉内核 `ipset`，中国大陆居民宽带段门槛自动提升至 `≥ 80次 且 ≥ 10IP`，杜绝误封国内共享小区宽带；👉 [查看 v3.5.43 零误杀全网审计复盘](https://auth.srzxkj.com/articles/waf-v3543-zero-false-positive-chrome-app-isp-tuning.html)
+
+## 🆕 v3.5.42 版本亮点（2026-12-29 · 「自我学习 2.0」自主日志分析 · 攻防归档 · 规则自愈）
 
 - **🧠 自主全站 Nginx + WAF 双源日志分析（每 5 分钟自动巡检 + 面板一键秒扫）**：彻底摆脱老式“纯内存学习重启即丢、看不见访问日志”的局限，自动尾读各站 Nginx 访问日志与 WAF 日志，精准识别 **旋转代理池 404/410 扫图风暴**、**分布式高匿/海外代理轰炸**、**热点死链路径刷爆** 以及 **SEO 搜索访客 503 误伤自检**；
 - **📚 攻防事件持久化归档台账（`learned_archives.json` · 重启永不丢）**：按站点自动整理归档完整攻击档案（总攻击次数、独立 IP 数、TOP 攻击路径、TOP 恶意 `/24` 网段、伪造高版本 Chrome 特征、已执行修复规则），支持面板一键溯源与清空；
