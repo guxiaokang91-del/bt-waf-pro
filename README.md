@@ -4,11 +4,11 @@
 
 <br>
 
-# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.44)
+# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.45)
 
 **卓翔安全出品 · 宝塔免费 WAF 插件 & 专杀无头浏览器 / 高匿代理 / AI 爬虫的内核级 Web 防火墙**
 
-[![Version](https://img.shields.io/badge/Release-v3.5.44-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Version](https://img.shields.io/badge/Release-v3.5.45-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
@@ -23,7 +23,12 @@
 
 ---
 
-## 🆕 v3.5.44 最新版本亮点（2026-12-30 · OpenResty 内核性能与零泄漏紧急修复版）
+## 🆕 v3.5.45 最新版本亮点（2027-01-01 · 单 URL CC 规则与官方真蜘蛛豁免优先级修复版）
+
+- **🕷️ 修复单 URL / API 限流（`CC_URL` / `single_url_cc`）误拦官方真蜘蛛（Bingbot / Baiduspider / Googlebot）**：将官方真蜘蛛早期免疫校验（`ngx.ctx.verified_spider`）执行顺序前移至 `3a` L7 突发防护与 `3b` 单 URL / API CC 引擎之前，并在 `enforce_endpoint_cc_list` 及兜底单 URL CC 逻辑中默认豁免已通过官方网段/rDNS 认证的真搜索引擎蜘蛛（普通恶意并发与伪造假蜘蛛仍按单 URL 阈值精准拦杀，且单站点关闭某类蜘蛛的策略依然生效）；
+- **📈 消除伪静态路由放开抓取后的 SEO 隐形误伤**：彻底解决站点对 `/play/`、`/detail/` 等动态入口配置每分钟单 URL 限流后，放开 `robots.txt` 抓取时官方 Bingbot / Baiduspider 高频回抓触发 `single_url_cc` 503 滑块的问题；👉 [查看 v3.5.45 真蜘蛛误拦复盘](https://auth.srzxkj.com/articles/waf-v3545-single-url-cc-official-spider-exemption.html)
+
+## 🆕 v3.5.44 版本亮点（2026-12-30 · OpenResty 内核性能与零泄漏紧急修复版）
 
 - **🔥 根治 OpenResty 每请求 `package.path / package.cpath` 无限拼接导致的 $O(N^2)$ 内存与 CPU 泄漏**：修复 `anti_headless.lua` 与 `telemetry_log.lua` 在 `access_by_lua_file` / `log_by_lua_file` 顶层每次 HTTP 请求重复拼接搜索路径的隐藏缺陷，升级为 Worker 级幂等单次初始化（`_G.__BT_AH_PKG_PATH_INIT` + 存在性校验），彻底消除高并发长运行时 Nginx worker 内存缓慢膨胀与字符串反复拷贝开销；
 - **⚡ 新增 Worker 级核心模块正/负缓存（`_G.__BT_AH_MOD_CACHE` / `_G.__BT_AH_TEL_MOD`）**：所有核心与可选子模块（含 `cjson`、`waf_rules`、`geo_ipv4`、`telemetry`、`semantic_waf`、`zh_s2t` 等）在每个 Nginx worker 生命周期内仅探测一次，缺失的可选模块缓存为 `false` 负结果，彻底根治每请求重复 `openat()` ENOENT 系统调用风暴；
