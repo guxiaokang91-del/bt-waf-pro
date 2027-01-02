@@ -4,11 +4,11 @@
 
 <br>
 
-# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.45)
+# 🛡️ 卓盾 WAF · ZhuoDun WAF (ZX-WAF v3.5.46)
 
 **卓翔安全出品 · 宝塔免费 WAF 插件 & 专杀无头浏览器 / 高匿代理 / AI 爬虫的内核级 Web 防火墙**
 
-[![Version](https://img.shields.io/badge/Release-v3.5.45-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
+[![Version](https://img.shields.io/badge/Release-v3.5.46-10b981?style=flat-square)](https://github.com/guxiaokang91-del/bt-waf-pro/releases/latest)
 [![Engine](https://img.shields.io/badge/Powered%20By-OpenResty%20LuaJIT-2563eb?style=flat-square)](https://openresty.org/)
 [![Platform](https://img.shields.io/badge/Platform-宝塔面板%20%7C%20Linux%20%7C%20Docker%20%7C%20Windows-7c3aed?style=flat-square)](https://auth.srzxkj.com/#downloads)
 [![Docs](https://img.shields.io/badge/📘%20官方文档-15章全功能手册-f59e0b?style=flat-square)](https://auth.srzxkj.com/docs/index.html)
@@ -23,7 +23,13 @@
 
 ---
 
-## 🆕 v3.5.45 最新版本亮点（2027-01-01 · 单 URL CC 规则与官方真蜘蛛豁免优先级修复版）
+## 🆕 v3.5.46 最新版本亮点（2027-01-02 · 「SEO 护航防刷」模式上线 · 保百度暗访质检 & 专克“一 IP 刷一次”代理池）
+
+- **🔍 新增站点级「SEO 护航防刷 (`seo_guard`)」模式（首页 100% 免 503 直出 200 OK）**：彻底解决正规工具站/内容站改版重审期遭遇搜索引擎非蜘蛛 IP「普通浏览器暗访质检」时被默认首次 `503 + noindex` 误伤掉首页收录的痛点——国内合规浏览器及暗访节点访问首页默认 `100%` 直出 `200 OK` 原生 HTML（仅在首页全站突发 CC 超阈值时自动拉起无感盾）；
+- **🪣 深层内页「全站跨 IP 共享令牌桶」+ 伪造自来路秒杀（专克“换 IP 刷、一个 IP 只刷一次”）**：针对拨号家宽秒换 IP 池单 IP 计数失效难题，对空 Referer / 外站来路直刷深层内页采用**全站跨所有陌生 IP 共享的令牌桶**（每 60 秒全站仅放行 3 个免盾名额保偶发暗访，第 4 个新 IP 起首包全部强制弹 503 拖动滑块），并对伪造 `Referer == 当前 URL` 自来路的爬虫 0 额度当场弹滑块；
+- **🧹 动态源码防护 SEO 净空修复**：移除 `dynamic_body.lua` 外层壳中的 `<meta name="robots" content="noindex,nofollow">`，彻底杜绝动态混淆场景下的 `noindex` 标签污染；👉 [查看 v3.5.46 SEO 暗访护航与防换 IP 刷架构复盘](https://auth.srzxkj.com/articles/waf-v3546-seo-guard-dark-probe-cross-ip-token-bucket.html)
+
+## 🆕 v3.5.45 版本亮点（2027-01-01 · 单 URL CC 规则与官方真蜘蛛豁免优先级修复版）
 
 - **🕷️ 修复单 URL / API 限流（`CC_URL` / `single_url_cc`）误拦官方真蜘蛛（Bingbot / Baiduspider / Googlebot）**：将官方真蜘蛛早期免疫校验（`ngx.ctx.verified_spider`）执行顺序前移至 `3a` L7 突发防护与 `3b` 单 URL / API CC 引擎之前，并在 `enforce_endpoint_cc_list` 及兜底单 URL CC 逻辑中默认豁免已通过官方网段/rDNS 认证的真搜索引擎蜘蛛（普通恶意并发与伪造假蜘蛛仍按单 URL 阈值精准拦杀，且单站点关闭某类蜘蛛的策略依然生效）；
 - **📈 消除伪静态路由放开抓取后的 SEO 隐形误伤**：彻底解决站点对 `/play/`、`/detail/` 等动态入口配置每分钟单 URL 限流后，放开 `robots.txt` 抓取时官方 Bingbot / Baiduspider 高频回抓触发 `single_url_cc` 503 滑块的问题；👉 [查看 v3.5.45 真蜘蛛误拦复盘](https://auth.srzxkj.com/articles/waf-v3545-single-url-cc-official-spider-exemption.html)
